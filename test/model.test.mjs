@@ -58,6 +58,10 @@ test('a stack takes its best capability but its weakest compliance', () => {
   for (const s of STACKS) for (const k of Object.keys(criteria)) assert.ok(stackRating(s.members.map(i => byId[i]), k)[1]);
 });
 
+test('every tool explains its BAA rating with a source', () => {
+  for (const t of tools) assert.ok(t.ratings.baa?.[1] && t.ratings.baa[2], t.id);
+});
+
 test('price wording', () => {
   assert.equal(priceText({ kind: 'published', amount: 0.5, unit: 'GB' }), '$0.50 per GB');
   assert.equal(priceText({ kind: 'published', amount: 5, unit: 'connection/month' }), '$5 per connection per month');

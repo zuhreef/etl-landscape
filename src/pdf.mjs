@@ -1,6 +1,6 @@
 import { jsPDF } from 'jspdf';
 import { autoTable } from 'jspdf-autotable';
-import { ASSUMPTIONS, BAA_WARNING, HEALTH, INPUTS, LABEL, WEAKEST, money, priceText, rating, vendorText } from './model.mjs';
+import { ASSUMPTIONS, BAA_WARNING, HEALTH, INPUTS, LABEL, UNKNOWN_NOTE, WEAKEST, money, priceText, rating, vendorText } from './model.mjs';
 
 const NAVY = [31, 56, 100], BLUE = [46, 92, 138], BAND = [237, 242, 249], SOFT = [88, 98, 115], INK = [29, 36, 48], LINE = [207, 216, 230];
 const FILL = { yes: [228, 242, 232], partial: [253, 241, 214], no: [249, 228, 226], unknown: [240, 242, 245] };
@@ -58,7 +58,7 @@ function report(title, subtitle, checked) {
 }
 
 const mark = r => ({ content: SHORT[r], styles: { fillColor: FILL[r], textColor: TONE[r], fontStyle: 'bold', halign: 'center' } });
-const legend = 'Yes: supported at a level comparable to Talend, or clearly stated by the vendor. Partial: narrower support. No: absent. ?: no public evidence found, which does not mean the feature is missing.';
+const legend = `Yes: supported at a level comparable to Talend, or clearly stated by the vendor. Partial: narrower support. No: absent. ${UNKNOWN_NOTE}`;
 const prices = t => t.prices.map(p => [p.plan, { content: plain(priceText(p)), styles: { fontStyle: 'bold' } }, p.kind === 'quote' ? 'Quote-only' : 'Vendor-published', p.note ?? '']);
 
 export function fullReport(d) {

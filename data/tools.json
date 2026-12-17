@@ -137,7 +137,7 @@
         "hybrid": ["yes","Self-hosted Core, or Flex in your VPC or on-prem.","airbyte-pricing"],
         "visual": ["partial","No-code builder, for source connectors only.","airbyte-builder"],
         "ai": ["partial","Beta assistant, for building connectors only.","airbyte-ai"],
-        "baa": ["unknown","Only a 'HIPAA conduit exception' badge was found, which is not a BAA.","airbyte-hipaa"],
+        "baa": ["unknown","No statement that it signs a BAA. For Enterprise Flex it relies on the HIPAA conduit exception instead, saying PHI never reaches its servers. Have compliance review that claim.","airbyte-health"],
         "phi": ["partial","Flex runs the data plane in your environment; some key values reach the control plane.","airbyte-hipaa"],
         "redshift": ["yes","Supported destination.","airbyte-redshift"],
         "snowflake": ["yes","Supported destination.","airbyte-snowflake"]
@@ -164,7 +164,7 @@
         "hybrid": ["partial","Core is self-hosted; the platform offers hybrid on Enterprise+.","dbt-pricing"],
         "visual": ["no","Canvas, its visual editor, is no longer sold to new accounts.","dbt-canvas"],
         "ai": ["partial","dbt Wizard (beta) builds models, tests and docs from prompts.","dbt-wizard"],
-        "baa": ["unknown","Its security page has no readable BAA statement.","dbt-security"],
+        "baa": ["unknown","Assessed against HIPAA Security criteria in its SOC 2 report, but no statement that it signs a BAA with customers.","dbt-security"],
         "redshift": ["yes","Generally available adapter.","dbt-platforms"],
         "snowflake": ["yes","Generally available adapter.","dbt-platforms"]
       }
@@ -185,6 +185,7 @@
         "quality": ["partial","Audits and tests validate models.","sqlmesh-audits"],
         "hybrid": ["yes","Self-hosted Python package.","sqlmesh-repo"],
         "visual": ["no","Browser UI is deprecated in favor of a VS Code extension.","sqlmesh-ui"],
+        "baa": ["unknown","Open-source and self-hosted, so no vendor was found to sign one. PHI coverage depends on where you run it.","sqlmesh-repo"],
         "redshift": ["yes","Supported engine.","sqlmesh-engines"],
         "snowflake": ["yes","Supported engine.","sqlmesh-engines"]
       }
@@ -208,6 +209,7 @@
         "quality": ["partial","Offered in the commercial dltHub product.","dlt-repo"],
         "hybrid": ["yes","Deploys anywhere Python runs.","dlt-intro"],
         "ai": ["yes","AI Harness with skills, rules and an MCP server for coding agents.","dlt-ai"],
+        "baa": ["unknown","dltHub lists HIPAA as in progress and does not mention a BAA. The self-hosted library has no vendor handling data.","dlt-security"],
         "redshift": ["yes","Supported destination.","dlt-destinations"],
         "snowflake": ["yes","Supported destination.","dlt-destinations"]
       }
@@ -357,7 +359,7 @@
         "hybrid": ["partial","Self-hosted agents on the Scale plan.","matillion-pricing"],
         "visual": ["yes","Drag-and-drop transformation components.","maia-docs"],
         "ai": ["yes","Maia Team is sold as an agentic data team.","matillion-pricing"],
-        "baa": ["unknown","Claims HIPAA adherence but does not mention a BAA.","maia-security"],
+        "baa": ["yes","States that it will sign a BAA with customers subject to HIPAA. Plan and coverage of Maia AI features are not stated.","matillion-trust"],
         "redshift": ["yes","Supported project type.","matillion-docs"],
         "snowflake": ["yes","Supported project type.","matillion-docs"]
       }
@@ -421,7 +423,7 @@
       ],
       "ratings": {
         "quality": ["partial","Built-in observability and monitors.","matia-home"],
-        "baa": ["unknown","Shows a HIPAA badge but no BAA statement.","matia-home"],
+        "baa": ["unknown","Shows a HIPAA badge on its website, but no BAA statement was found.","matia-home"],
         "redshift": ["yes","Named as a supported warehouse.","matia-home"],
         "snowflake": ["yes","Named as a supported warehouse.","matia-home"]
       }
@@ -492,7 +494,7 @@
         "quality": ["partial","Asset checks and data contracts.","dagster-docs"],
         "hybrid": ["yes","Deploys to your own infrastructure.","dagster-repo"],
         "ai": ["partial","Publishes skills for AI coding tools.","dagster-docs"],
-        "baa": ["unknown","Claims HIPAA compliance but does not state a BAA.","dagster-security"],
+        "baa": ["yes","Dagster Labs signs a BAA for Dagster+; its pricing page lists HIPAA on Pro only. On Serverless, the default I/O manager must be disabled before any PHI is processed.","dagster-hipaa"],
         "phi": ["partial","States that customer data stays in the customer's cloud; metadata and logs are hosted.","dagster-security"],
         "redshift": ["partial","Listed under the AWS integration; details not reviewed.","dagster-aws"],
         "snowflake": ["yes","Integration library.","dagster-integrations"]

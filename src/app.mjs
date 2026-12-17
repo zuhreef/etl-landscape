@@ -1,7 +1,7 @@
 import data from '../data/tools.json';
 import sourceFile from '../data/sources.json';
 import market from '../data/market.json';
-import { ASSUMPTIONS, BAA_WARNING, HEALTH, INPUTS, LABEL, OPTIONS, PRESETS, STACKS, WEAKEST, estimate, money, priceText, rating, stackRating, vendorText } from './model.mjs';
+import { ASSUMPTIONS, BAA_WARNING, HEALTH, INPUTS, LABEL, OPTIONS, PRESETS, STACKS, UNKNOWN_NOTE, WEAKEST, estimate, money, priceText, rating, stackRating, vendorText } from './model.mjs';
 import { fullReport, shortReport } from './pdf.mjs';
 
 const { tools, criteria } = data, { sources, checked } = sourceFile;
@@ -51,10 +51,10 @@ function landscape() {
     <button id="f-clear">Clear filters</button>
   </div>
   <div class="legend">${Object.keys(SIGN).map(r => `<span><span class="mark ${r}">${SIGN[r]}</span> ${LABEL[r]}</span>`).join('')}</div>
+  <p><strong>${UNKNOWN_NOTE}</strong></p>
   <div class="scroll"><table class="matrix"><thead><tr>${[['name', 'Tool'], ...Object.entries(criteria)].map(([k, t]) =>
     `<th scope="col" class="${k === HEALTH[0] ? 'first-health' : ''}" data-col="${k}"><button data-sort="${k}">${esc(t)}</button></th>`).join('')}</tr></thead><tbody id="rows"></tbody></table></div>
-  <p id="shown" role="status"></p>
-  <p>"Not verified" means no public evidence was found in the pages checked. It does not mean the feature is missing.</p>`;
+  <p id="shown" role="status"></p>`;
   rows();
 }
 function rows() {
@@ -75,7 +75,7 @@ function rows() {
 }
 function why(id, k) {
   const it = item(id), [r, text, src] = it.rate(k), d = $('#detail');
-  d.innerHTML = `<button class="close" data-close aria-label="Close">×</button><h3>${esc(it.name)}</h3><p>${esc(criteria[k])} <span class="mark word ${r}">${LABEL[r]}</span></p><p>${esc(text)}</p><p>${link(src, 'Open the source')}</p>`;
+  d.innerHTML = `<button class="close" data-close aria-label="Close">×</button><h3>${esc(it.name)}</h3><p>${esc(criteria[k])} <span class="mark word ${r}">${LABEL[r]}</span></p><p>${esc(text)}</p>${r === 'unknown' ? '<p>Not verified does not mean "no". Ask the vendor.</p>' : ''}<p>${link(src, 'Open the source')}</p>`;
   d.hidden = false;
 }
 
@@ -88,6 +88,7 @@ function compare() {
   const section = t => `<tr class="section-row"><th scope="rowgroup" colspan="${items.length + 1}">${t}</th></tr>`;
   view.innerHTML = `<h2>Compare with Talend</h2>
   <p>Choose up to three tools or stacks. A stack combines tools that each do part of the job.</p>
+  <p><strong>"Not verified" does not mean "no".</strong> No public evidence was found in the pages checked, so ask the vendor.</p>
   <div class="controls">${[0, 1, 2].map(choice).join('')}</div>
   <div class="panel"><h3>Build your own stack</h3><p>Pick two to five tools. It then appears in the lists above as "Your stack".</p>
     <div class="controls">${state.custom.map(id => `<button data-drop="${id}" aria-label="Remove ${esc(byId[id].name)}">${esc(byId[id].name)} ×</button>`).join('')}
@@ -144,7 +145,7 @@ function profiles() {
   ${t.prices.map(p => `<tr><td>${esc(p.plan)}</td><td><strong>${priceText(p)}</strong></td><td>${p.kind === 'quote' ? 'Quote-only' : 'Vendor-published'}</td><td>${esc(p.note)} ${link(p.src)}</td></tr>`).join('')}</tbody></table></div>
   <p>Checked ${nice(checked)}.</p>
   <div class="two"><div><h3>Strengths</h3>${bullets(pick('yes'), 'None verified yet.')}</div><div><h3>Limits</h3>${bullets(pick('partial', 'no'), 'None recorded.')}</div></div>
-  <h3>Ask the vendor</h3><p>${pick('unknown').length ? `No public evidence was found for: ${pick('unknown').map(k => esc(criteria[k])).join('; ')}.` : 'Every criterion has a source.'}</p>
+  <h3>Ask the vendor</h3><p>${pick('unknown').length ? `Not verified, which does not mean "no": ${pick('unknown').map(k => esc(criteria[k])).join('; ')}.` : 'Every criterion has a source.'}</p>
   </article></div>`;
 }
 

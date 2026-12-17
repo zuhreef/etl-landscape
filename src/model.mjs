@@ -1,6 +1,7 @@
 // Stack ratings and cost estimates. No DOM access, so it can be tested in Node.
 
 export const LABEL = { yes: 'Supported', partial: 'Partial', no: 'Absent', unknown: 'Not verified' };
+export const UNKNOWN_NOTE = '"?" means "not verified", not "no". No public evidence was found in the pages checked, so ask the vendor.';
 export const HEALTH = ['baa', 'phi', 'redshift', 'snowflake', 'health'];
 
 export const STACKS = [
