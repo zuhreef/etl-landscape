@@ -1,0 +1,16 @@
+{
+  "name": "etl-landscape",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "review": "node scripts/review.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/review.mjs && node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9"
+  }
+}

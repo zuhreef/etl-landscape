@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# Private working notes. Never publish.
+docs/local/

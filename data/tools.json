@@ -1,0 +1,502 @@
+{
+  "criteria": {
+    "sql": "SQL / RDBMS connectivity",
+    "api": "API integration",
+    "cdc": "Real-time / CDC",
+    "spark": "Big data / Spark",
+    "quality": "Data quality",
+    "hybrid": "On-prem / hybrid",
+    "visual": "Visual, low-code",
+    "ai": "AI assistance",
+    "baa": "HIPAA BAA",
+    "phi": "PHI handling terms",
+    "redshift": "Redshift",
+    "snowflake": "Snowflake",
+    "health": "HL7 / FHIR / Epic / Cerner"
+  },
+  "tools": [
+    {
+      "id": "talend-data-fabric",
+      "name": "Talend Data Fabric",
+      "tier": "incumbent",
+      "category": "Enterprise suite",
+      "roles": ["ingest","transform","orchestrate","quality"],
+      "baseline": true,
+      "summary": "Qlik's data integration, quality and governance suite, built around the client-managed Talend Studio. The baseline for this comparison.",
+      "prices": [
+        {"plan":"All","kind":"quote","src":"qlik-pricing","note":"No Data Fabric price appears on Qlik's pricing page."}
+      ],
+      "ratings": {
+        "sql": ["yes","Component index lists Oracle and MSSql.","talend-components"],
+        "api": ["yes","Delivers APIs with CI/CD and containerized microservices.","qlik-fabric"],
+        "cdc": ["yes","Component index lists Change Data Capture.","talend-components"],
+        "spark": ["yes","Component index lists Spark Batch and Spark Streaming.","talend-components"],
+        "quality": ["yes","Described as a data quality and data management solution.","talend-studio"],
+        "hybrid": ["yes","Integrates on-premises or across any cloud.","qlik-fabric"],
+        "visual": ["yes","Drag-and-drop job design with native code generation.","talend-studio"],
+        "ai": ["partial","Preview chat assistant for code, mapping and troubleshooting. Needs Premium or Enterprise; cannot directly update project files.","talend-ai"],
+        "baa": ["partial","Qlik's 2024 BAA mentions Talend offerings but excludes PHI stored in client-managed deployments. Confirm scope with Qlik.","qlik-baa"],
+        "phi": ["partial","The BAA does not cover PHI inside self-hosted software.","qlik-baa"],
+        "redshift": ["yes","Component index lists Amazon Redshift.","talend-components"],
+        "snowflake": ["yes","Component index lists Snowflake.","talend-components"],
+        "health": ["yes","HL7 is named as a supported standard and Data Mapper imports the FHIR specification. No Cerner connector was found.","talend-fhir"]
+      }
+    },
+    {
+      "id": "qlik-talend-cloud",
+      "name": "Qlik Talend Cloud",
+      "tier": "incumbent",
+      "category": "Enterprise suite (SaaS)",
+      "roles": ["ingest","transform","orchestrate","quality"],
+      "summary": "Qlik's SaaS data integration platform, sold in four editions by capacity. Studio capabilities need Premium or Enterprise.",
+      "prices": [
+        {"plan":"Starter (50 GB moved per month)","amount":6000,"unit":"year","kind":"published","src":"qlik-aws","note":"AWS Marketplace, 12-month contract."},
+        {"plan":"Standard, Premium, Enterprise","kind":"quote","src":"qlik-pricing"}
+      ],
+      "ratings": {
+        "sql": ["yes","Starter covers MySQL, SQL Server and PostgreSQL.","qlik-starter"],
+        "api": ["yes","APIs are included from Premium.","qlik-pricing"],
+        "cdc": ["yes","Agentless CDC from databases, SAP, mainframe and SaaS; not in Starter.","qlik-cloud"],
+        "quality": ["yes","Rules and AI agents profile data and recommend fixes.","qlik-cloud"],
+        "hybrid": ["partial","Hybrid and private network access starts at Standard.","qlik-pricing"],
+        "ai": ["yes","AI Assistant, MCP Server and coding-agent support.","qlik-cloud"],
+        "baa": ["partial","Qlik signs a BAA for Qlik Cloud. The text does not clearly list Talend Cloud as a covered service.","qlik-baa"],
+        "phi": ["partial","Qlik Cloud needs customer-managed keys for PHI; that clause says it does not yet apply to Talend offerings.","qlik-baa"],
+        "redshift": ["yes","Listed as a replication and pipeline target.","qlik-targets"],
+        "snowflake": ["yes","Native Snowflake integration.","qlik-cloud"],
+        "health": ["partial","Qlik documents an Epic on FHIR connection; details not reviewed.","qlik-epic"]
+      }
+    },
+    {
+      "id": "informatica",
+      "name": "Informatica IDMC",
+      "tier": "incumbent",
+      "category": "Enterprise suite",
+      "roles": ["ingest","transform","orchestrate","quality"],
+      "summary": "Enterprise cloud data management suite, owned by Salesforce since November 18, 2025.",
+      "prices": [
+        {"plan":"Cloud Data Integration","kind":"quote","src":"informatica-pricing","note":"Consumption-based, measured in IPUs."}
+      ],
+      "ratings": {
+        "api": ["yes","Design, deploy, manage and monitor APIs.","informatica-cdi"],
+        "cdc": ["partial","CDC is offered through Cloud Mass Ingestion; supported databases were not confirmed.","informatica-cdi2"],
+        "quality": ["yes","Data Quality and Observability are part of the platform.","informatica-cdi"],
+        "hybrid": ["partial","Connects to on-premises sources; runtime options were not confirmed.","informatica-compliance"],
+        "visual": ["yes","Marketed as no-code data integration.","informatica-cdi"],
+        "ai": ["yes","CLAIRE generates mappings from natural language.","informatica-claire"],
+        "baa": ["yes","IDMC is a covered service under Salesforce's BAA, with restrictions. A signed BAA is required.","salesforce-baa"],
+        "phi": ["partial","The BAA excludes anything deployed on the customer's premises.","salesforce-baa"],
+        "snowflake": ["yes","Named in its multi-cloud support.","informatica-cdi"],
+        "health": ["yes","Pre-built HL7 2.x and FHIR parsing, mapping and validation.","informatica-health"]
+      }
+    },
+    {
+      "id": "fivetran",
+      "name": "Fivetran",
+      "tier": "established",
+      "category": "Managed ELT",
+      "roles": ["ingest","transform"],
+      "summary": "Managed ingestion billed on Monthly Active Rows. Merged with dbt Labs on June 1, 2026.",
+      "prices": [
+        {"plan":"Free (500,000 MAR per month)","amount":0,"unit":"month","kind":"published","src":"fivetran-pricing"},
+        {"plan":"Base charge per connection, 1 to 1M MAR","amount":5,"unit":"connection/month","kind":"published","src":"fivetran-pricing"},
+        {"plan":"Annual contract minimum","amount":12000,"unit":"year","kind":"published","src":"fivetran-billing"},
+        {"plan":"Per-MAR rate","kind":"quote","src":"fivetran-pricing","note":"Use the vendor's public estimator. Page example: 34,479 MAR costs $22.06 on Standard."}
+      ],
+      "ratings": {
+        "sql": ["yes","Oracle and SQL Server sources.","fivetran-sqlserver"],
+        "api": ["yes","API sources and a REST management API.","fivetran-api"],
+        "cdc": ["yes","Reads Oracle and SQL Server logs directly.","fivetran-oracle"],
+        "quality": ["partial","SQL transformations can be tested and documented.","fivetran-transform"],
+        "hybrid": ["partial","Hybrid covers a subset of connectors and needs Enterprise or Business Critical.","fivetran-hybrid"],
+        "baa": ["yes","States that it will sign a BAA; the required plan is not stated.","fivetran-security"],
+        "phi": ["partial","Hybrid keeps data in your environment; metadata and logs go to Fivetran.","fivetran-hybrid"],
+        "redshift": ["yes","Supported destination.","fivetran-hybrid"],
+        "snowflake": ["yes","Supported source and destination.","fivetran-hybrid"],
+        "health": ["partial","Epic Clarity source. No HL7, FHIR or Cerner support found.","fivetran-epic"]
+      }
+    },
+    {
+      "id": "airbyte",
+      "name": "Airbyte",
+      "tier": "established",
+      "category": "Open-source ELT",
+      "roles": ["ingest"],
+      "summary": "Ingestion platform, free to self-host or bought as a managed cloud.",
+      "prices": [
+        {"plan":"Core (self-hosted)","amount":0,"unit":"month","kind":"published","src":"airbyte-pricing","note":"Infrastructure and staff time are extra."},
+        {"plan":"Standard, from","amount":20,"unit":"month","kind":"published","src":"airbyte-pricing","note":"5 credits, about 1 GB."},
+        {"plan":"Plus, from (40 credits)","amount":189,"unit":"month","kind":"published","src":"airbyte-pricing"},
+        {"plan":"Plus (2,000 credits)","amount":4999,"unit":"month","kind":"published","src":"airbyte-pricing"},
+        {"plan":"Pro, Enterprise Flex","kind":"quote","src":"airbyte-pricing"}
+      ],
+      "ratings": {
+        "sql": ["yes","Oracle and SQL Server sources.","airbyte-mssql"],
+        "api": ["yes","Management API, plus a builder for API sources.","airbyte-api"],
+        "cdc": ["partial","SQL Server CDC yes; the Oracle source does not support LogMiner.","airbyte-oracle"],
+        "hybrid": ["yes","Self-hosted Core, or Flex in your VPC or on-prem.","airbyte-pricing"],
+        "visual": ["partial","No-code builder, for source connectors only.","airbyte-builder"],
+        "ai": ["partial","Beta assistant, for building connectors only.","airbyte-ai"],
+        "baa": ["unknown","Only a 'HIPAA conduit exception' badge was found, which is not a BAA.","airbyte-hipaa"],
+        "phi": ["partial","Flex runs the data plane in your environment; some key values reach the control plane.","airbyte-hipaa"],
+        "redshift": ["yes","Supported destination.","airbyte-redshift"],
+        "snowflake": ["yes","Supported destination.","airbyte-snowflake"]
+      }
+    },
+    {
+      "id": "dbt",
+      "name": "dbt",
+      "tier": "established",
+      "category": "Transformation",
+      "roles": ["transform","quality"],
+      "summary": "SQL transformation with testing and documentation. Part of Fivetran since June 1, 2026.",
+      "prices": [
+        {"plan":"dbt Core","amount":0,"unit":"month","kind":"published","src":"dbt-repo","note":"Apache 2.0. You supply orchestration and compute."},
+        {"plan":"Developer (1 seat)","amount":0,"unit":"month","kind":"published","src":"dbt-pricing"},
+        {"plan":"Starter","amount":100,"unit":"user/month","kind":"published","src":"dbt-pricing","note":"5 seats, 15,000 models per month, then overage."},
+        {"plan":"Enterprise, Enterprise+","kind":"quote","src":"dbt-pricing"}
+      ],
+      "ratings": {
+        "api": ["partial","Administrative API on paid plans; does not ingest from APIs.","dbt-api"],
+        "cdc": ["no","Runs SQL in the warehouse; not an ingestion tool.","dbt-platforms"],
+        "spark": ["partial","Spark 3.0 adapter in public preview for dbt v2.","dbt-spark"],
+        "quality": ["partial","Built-in and custom data tests.","dbt-tests"],
+        "hybrid": ["partial","Core is self-hosted; the platform offers hybrid on Enterprise+.","dbt-pricing"],
+        "visual": ["no","Canvas, its visual editor, is no longer sold to new accounts.","dbt-canvas"],
+        "ai": ["partial","dbt Wizard (beta) builds models, tests and docs from prompts.","dbt-wizard"],
+        "baa": ["unknown","Its security page has no readable BAA statement.","dbt-security"],
+        "redshift": ["yes","Generally available adapter.","dbt-platforms"],
+        "snowflake": ["yes","Generally available adapter.","dbt-platforms"]
+      }
+    },
+    {
+      "id": "sqlmesh",
+      "name": "SQLMesh",
+      "tier": "emerging",
+      "category": "Transformation",
+      "roles": ["transform"],
+      "summary": "Open-source transformation framework and dbt alternative, now a Linux Foundation project.",
+      "prices": [
+        {"plan":"Open source","amount":0,"unit":"month","kind":"published","src":"sqlmesh-repo","note":"Apache 2.0. You supply orchestration and compute."}
+      ],
+      "ratings": {
+        "sql": ["partial","Runs on MSSQL and 15 other engines; does not ingest.","sqlmesh-engines"],
+        "spark": ["partial","Supported engine, designed for a single catalog.","sqlmesh-spark"],
+        "quality": ["partial","Audits and tests validate models.","sqlmesh-audits"],
+        "hybrid": ["yes","Self-hosted Python package.","sqlmesh-repo"],
+        "visual": ["no","Browser UI is deprecated in favor of a VS Code extension.","sqlmesh-ui"],
+        "redshift": ["yes","Supported engine.","sqlmesh-engines"],
+        "snowflake": ["yes","Supported engine.","sqlmesh-engines"]
+      }
+    },
+    {
+      "id": "dlt",
+      "name": "dlt / dltHub",
+      "tier": "emerging",
+      "category": "Code-first ingestion",
+      "roles": ["ingest"],
+      "summary": "Open-source Python ingestion library, with a paid managed runtime from dltHub.",
+      "prices": [
+        {"plan":"dlt library","amount":0,"unit":"month","kind":"published","src":"dlt-repo","note":"Apache 2.0. Infrastructure and staff time are extra."},
+        {"plan":"dltHub pay-as-you-go","amount":10,"unit":"runtime hour","kind":"published","src":"dlt-pricing"},
+        {"plan":"dltHub annual","kind":"quote","src":"dlt-pricing"}
+      ],
+      "ratings": {
+        "sql": ["yes","Reads SQL databases, including Oracle and SQL Server.","dlt-sql"],
+        "api": ["yes","Declarative source for any REST API.","dlt-rest"],
+        "cdc": ["partial","PostgreSQL logical replication; no Oracle CDC found.","dlt-pg"],
+        "quality": ["partial","Offered in the commercial dltHub product.","dlt-repo"],
+        "hybrid": ["yes","Deploys anywhere Python runs.","dlt-intro"],
+        "ai": ["yes","AI Harness with skills, rules and an MCP server for coding agents.","dlt-ai"],
+        "redshift": ["yes","Supported destination.","dlt-destinations"],
+        "snowflake": ["yes","Supported destination.","dlt-destinations"]
+      }
+    },
+    {
+      "id": "estuary",
+      "name": "Estuary",
+      "tier": "emerging",
+      "category": "Real-time CDC",
+      "roles": ["ingest","transform"],
+      "summary": "Streaming and batch pipelines priced on data volume and connectors.",
+      "prices": [
+        {"plan":"Developer (10 GB, 2 connectors)","amount":0,"unit":"month","kind":"published","src":"estuary-pricing"},
+        {"plan":"Cloud, data","amount":0.5,"unit":"GB","kind":"published","src":"estuary-pricing","note":"Counted at capture and again at delivery."},
+        {"plan":"Cloud, connector","amount":100,"unit":"connector/month","kind":"published","src":"estuary-pricing","note":"$50 after the sixth."},
+        {"plan":"Enterprise","kind":"quote","src":"estuary-pricing"}
+      ],
+      "ratings": {
+        "sql": ["yes","Oracle and SQL Server capture.","estuary-captures"],
+        "api": ["partial","Captures incoming HTTP requests; no REST management API found.","estuary-http"],
+        "cdc": ["yes","Real-time log-based capture, including Oracle LogMiner.","estuary-oracle"],
+        "quality": ["partial","Validates incoming records against a schema.","estuary-http"],
+        "hybrid": ["partial","Private or your-own-cloud deployment on Enterprise; on-prem not stated.","estuary-pricing"],
+        "visual": ["partial","Low-code dashboard; transformations need the command line.","estuary-app"],
+        "baa": ["yes","Included with Enterprise.","estuary-pricing"],
+        "phi": ["partial","BAA applies to private and BYOC deployments only.","estuary-pricing"],
+        "redshift": ["yes","Supported destination.","estuary-destinations"],
+        "snowflake": ["yes","Supported destination.","estuary-destinations"],
+        "health": ["no","None in the capture connector list.","estuary-captures"]
+      }
+    },
+    {
+      "id": "aws-glue",
+      "name": "AWS Glue",
+      "tier": "established",
+      "category": "Serverless ETL",
+      "roles": ["ingest","transform","quality"],
+      "summary": "Serverless Spark ETL on AWS, billed for compute used.",
+      "prices": [
+        {"plan":"ETL jobs","amount":0.44,"unit":"DPU-hour","kind":"published","src":"glue-pricing","note":"2 DPU minimum for Spark, 1-minute minimum. Varies by region."}
+      ],
+      "ratings": {
+        "sql": ["yes","Oracle and SQL Server through JDBC.","glue-jdbc"],
+        "api": ["yes","REST API and SaaS connections, plus the Glue API.","glue-connections"],
+        "cdc": ["partial","Zero-ETL replicates self-managed databases to Redshift only.","glue-zeroetl"],
+        "spark": ["yes","Runs Spark and Spark Streaming jobs.","glue-pricing"],
+        "quality": ["partial","Glue Data Quality, billed separately.","glue-pricing"],
+        "hybrid": ["partial","Reaches sources outside AWS through a VPC; the service itself runs only in AWS.","glue-jdbc"],
+        "visual": ["yes","Job canvas in Glue Studio.","glue-docs"],
+        "ai": ["partial","Amazon Q builds jobs from natural language, for PySpark only.","glue-q"],
+        "baa": ["yes","HIPAA-eligible under the AWS BAA.","aws-hipaa"],
+        "phi": ["partial","Customer must configure the service to HIPAA requirements.","aws-hipaa"],
+        "redshift": ["yes","Reads and writes.","glue-redshift"],
+        "snowflake": ["yes","Reads and writes; no job bookmarks.","glue-snowflake"]
+      }
+    },
+    {
+      "id": "azure-data-factory",
+      "name": "Azure Data Factory",
+      "tier": "established",
+      "category": "Cloud ETL",
+      "roles": ["ingest","transform","orchestrate"],
+      "summary": "Microsoft's managed data integration and orchestration service.",
+      "prices": [
+        {"plan":"Orchestration (cloud)","amount":1,"unit":"1,000 activity runs","kind":"published","src":"azure-prices","note":"East US."},
+        {"plan":"Data movement (cloud)","amount":0.25,"unit":"DIU-hour","kind":"published","src":"azure-prices","note":"East US."},
+        {"plan":"Data movement (self-hosted)","amount":0.1,"unit":"hour","kind":"published","src":"azure-prices","note":"East US."},
+        {"plan":"Data flow, general purpose","amount":0.27325,"unit":"vCore-hour","kind":"published","src":"azure-prices","note":"East US. 8 vCore minimum."}
+      ],
+      "ratings": {
+        "sql": ["yes","Oracle and SQL Server, read and write.","adf-connectors"],
+        "api": ["yes","REST connector; pipelines can also be monitored by API.","adf-rest"],
+        "cdc": ["partial","Native CDC for SQL Server and Snowflake; Oracle is not listed.","adf-cdc"],
+        "spark": ["yes","Data flows execute on managed Spark.","adf-intro"],
+        "quality": ["partial","Assert rules inside data flows.","adf-assert"],
+        "hybrid": ["yes","Self-hosted runtime on-premises, Windows only.","adf-runtime"],
+        "visual": ["yes","Visual data flows.","adf-intro"],
+        "baa": ["yes","Data Factory's certification list includes HIPAA BAA.","adf-security"],
+        "phi": ["partial","States it stores no temporary data or logs except linked service credentials.","adf-security"],
+        "redshift": ["partial","Source only.","adf-connectors"],
+        "snowflake": ["yes","Read and write.","adf-connectors"]
+      }
+    },
+    {
+      "id": "databricks-lakeflow",
+      "name": "Databricks Lakeflow",
+      "tier": "established",
+      "category": "Lakehouse platform",
+      "roles": ["ingest","transform","orchestrate"],
+      "summary": "Ingestion, pipelines and jobs on the Databricks platform.",
+      "prices": [
+        {"plan":"Data engineering, from","amount":0.15,"unit":"DBU","kind":"published","src":"databricks-pricing","note":"Cloud infrastructure may be billed separately."},
+        {"plan":"Managed connectors, first 100 DBU per day","amount":0,"unit":"day","kind":"published","src":"databricks-connect-pricing"}
+      ],
+      "ratings": {
+        "sql": ["yes","MySQL, PostgreSQL and SQL Server ingestion.","databricks-connect"],
+        "api": ["partial","Workspace REST API; API-source ingestion was not confirmed.","databricks-api"],
+        "cdc": ["yes","Database ingestion uses change data capture.","databricks-connect"],
+        "spark": ["yes","Spark declarative pipelines, batch and streaming.","databricks-pipelines"],
+        "quality": ["partial","Expectations can warn, drop rows or fail a pipeline.","databricks-expectations"],
+        "visual": ["yes","Lakeflow Designer is visual and no-code.","databricks-designer"],
+        "ai": ["yes","Genie Code is built into Lakeflow Designer.","databricks-genie"],
+        "baa": ["yes","Accepted by enabling HIPAA in the compliance security profile.","databricks-hipaa"],
+        "phi": ["partial","Needs the security profile on each PHI workspace, plus an AWS BAA.","databricks-hipaa"],
+        "redshift": ["partial","Reads through query federation.","databricks-redshift"],
+        "snowflake": ["partial","Source through query federation.","databricks-connections"]
+      }
+    },
+    {
+      "id": "snowflake-openflow",
+      "name": "Snowflake Openflow",
+      "tier": "emerging",
+      "category": "Managed ingestion",
+      "roles": ["ingest"],
+      "summary": "Managed Apache NiFi from Snowflake, run in Snowflake or your own cloud.",
+      "prices": [
+        {"plan":"BYOC compute","amount":0.0225,"unit":"credit per vCPU-hour","kind":"published","src":"snowflake-rates","note":"Credits, not dollars. AWS infrastructure is extra."},
+        {"plan":"Snowflake credit, Business Critical, AWS US","amount":4,"unit":"credit","kind":"published","src":"snowflake-rates","note":"On-demand. Standard is $2, Enterprise $3."},
+        {"plan":"Oracle connector license","amount":70,"unit":"licensed core/month","kind":"published","src":"snowflake-rates","note":"36-month commitment, plus $40 support."}
+      ],
+      "ratings": {
+        "sql": ["yes","SQL Server, PostgreSQL, MySQL and Oracle.","openflow-about"],
+        "api": ["partial","Can be controlled through Openflow APIs; API sources not assessed.","openflow-about"],
+        "cdc": ["yes","CDC connectors, including Oracle and SQL Server.","openflow-connectors"],
+        "hybrid": ["partial","Runs in Snowflake or your AWS account; on-prem not stated.","openflow-cost"],
+        "visual": ["partial","Openflow canvas; not described as low-code.","openflow-about"],
+        "baa": ["partial","Snowflake signs a BAA on Business Critical and above; Openflow coverage is not stated.","snowflake-editions"],
+        "redshift": ["no","Not in the connector list.","openflow-connectors"],
+        "snowflake": ["yes","Native destination.","openflow-connectors"]
+      }
+    },
+    {
+      "id": "matillion",
+      "name": "Matillion (Maia)",
+      "tier": "established",
+      "category": "Visual ELT",
+      "roles": ["ingest","transform","orchestrate"],
+      "summary": "Cloud ELT platform, now sold under the Maia name, billed in credits.",
+      "prices": [
+        {"plan":"Teams, Scale","kind":"quote","src":"matillion-pricing","note":"Credit price is not published."}
+      ],
+      "ratings": {
+        "sql": ["partial","Oracle and SQL Server outputs in Matillion ETL; Maia sources not confirmed.","matillion-docs"],
+        "api": ["yes","Custom connectors for REST APIs, plus a REST API to automate Maia.","maia-docs"],
+        "cdc": ["partial","Streaming CDC on the Scale plan.","matillion-pricing"],
+        "quality": ["partial","Validates pipelines against configured quality rules.","maia-docs"],
+        "hybrid": ["partial","Self-hosted agents on the Scale plan.","matillion-pricing"],
+        "visual": ["yes","Drag-and-drop transformation components.","maia-docs"],
+        "ai": ["yes","Maia Team is sold as an agentic data team.","matillion-pricing"],
+        "baa": ["unknown","Claims HIPAA adherence but does not mention a BAA.","maia-security"],
+        "redshift": ["yes","Supported project type.","matillion-docs"],
+        "snowflake": ["yes","Supported project type.","matillion-docs"]
+      }
+    },
+    {
+      "id": "stitch",
+      "name": "Stitch",
+      "tier": "established",
+      "category": "Lightweight ELT",
+      "roles": ["ingest"],
+      "summary": "Simple managed replication, owned by Qlik through Talend.",
+      "prices": [
+        {"plan":"Standard, from","amount":100,"unit":"month","kind":"published","src":"stitch-pricing","note":"5M to 300M rows; price per tier not captured."},
+        {"plan":"Advanced (100M rows)","amount":1500,"unit":"month","kind":"published","src":"stitch-pricing","note":"Billed annually."},
+        {"plan":"Premium (1B rows)","amount":3000,"unit":"month","kind":"published","src":"stitch-pricing","note":"Billed annually."}
+      ],
+      "ratings": {
+        "sql": ["yes","Oracle (Advanced plan and up) and SQL Server sources.","stitch-oracle"],
+        "api": ["yes","API controls sources and replication jobs, as a paid upgrade.","stitch-api"],
+        "cdc": ["partial","Log-based Oracle replication for versions 8 to 18c only.","stitch-oracle"],
+        "baa": ["yes","BAA signing appears in every plan's feature list; confirm for Standard.","stitch-pricing"],
+        "redshift": ["yes","Supported destination.","stitch-destinations"],
+        "snowflake": ["yes","Supported destination.","stitch-destinations"]
+      }
+    },
+    {
+      "id": "hevo",
+      "name": "Hevo",
+      "tier": "established",
+      "category": "Managed ELT",
+      "roles": ["ingest","transform"],
+      "summary": "Managed pipelines with event-based plans and published prices.",
+      "prices": [
+        {"plan":"Free (1M events)","amount":0,"unit":"month","kind":"published","src":"hevo-pricing"},
+        {"plan":"Starter, from","amount":299,"unit":"month","kind":"published","src":"hevo-pricing","note":"$265 billed annually."},
+        {"plan":"Professional, from","amount":849,"unit":"month","kind":"published","src":"hevo-pricing","note":"$750 billed annually."},
+        {"plan":"Business Critical","kind":"quote","src":"hevo-pricing"}
+      ],
+      "ratings": {
+        "sql": ["yes","Oracle and SQL Server sources.","hevo-catalog"],
+        "api": ["yes","REST API sources and a management API.","hevo-api"],
+        "cdc": ["yes","Log-based CDC.","hevo-platform"],
+        "visual": ["yes","Configured in an interface without scripts.","hevo-platform"],
+        "ai": ["partial","ConnectAI builds connectors from API documentation.","hevo-catalog"],
+        "baa": ["yes","BAAs available; plan not stated.","hevo-security"],
+        "phi": ["partial","Field masking and exclusion are available.","hevo-security"],
+        "redshift": ["yes","Supported destination.","hevo-catalog"],
+        "snowflake": ["yes","Supported destination.","hevo-catalog"]
+      }
+    },
+    {
+      "id": "matia",
+      "name": "Matia",
+      "tier": "emerging",
+      "category": "Unified data operations",
+      "roles": ["ingest","quality"],
+      "summary": "ETL, reverse ETL and observability in one newer platform.",
+      "prices": [
+        {"plan":"Starter, from","amount":1250,"unit":"month","kind":"published","src":"matia-pricing"},
+        {"plan":"Standard, Enterprise","kind":"quote","src":"matia-pricing","note":"No price shown."}
+      ],
+      "ratings": {
+        "quality": ["partial","Built-in observability and monitors.","matia-home"],
+        "baa": ["unknown","Shows a HIPAA badge but no BAA statement.","matia-home"],
+        "redshift": ["yes","Named as a supported warehouse.","matia-home"],
+        "snowflake": ["yes","Named as a supported warehouse.","matia-home"]
+      }
+    },
+    {
+      "id": "coalesce",
+      "name": "Coalesce",
+      "tier": "established",
+      "category": "Transformation",
+      "roles": ["transform","quality"],
+      "summary": "Governed transformation platform with a catalog and quality monitoring.",
+      "prices": [
+        {"plan":"Developer (1 user)","amount":0,"unit":"month","kind":"published","src":"coalesce-pricing"},
+        {"plan":"Starter","amount":150,"unit":"user/month","kind":"published","src":"coalesce-pricing","note":"Billed annually. Up to 4 users."},
+        {"plan":"Enterprise, Business Critical","kind":"quote","src":"coalesce-pricing"}
+      ],
+      "ratings": {
+        "api": ["partial","REST API manages nodes; does not ingest from APIs.","coalesce-index"],
+        "quality": ["partial","Built-in data quality testing.","coalesce-index"],
+        "visual": ["yes","Visual node graph for transformations.","coalesce-index"],
+        "ai": ["yes","Agents build and govern transformations.","coalesce-docs"],
+        "baa": ["yes","Listed on Business Critical.","coalesce-pricing"],
+        "phi": ["partial","Business Critical only.","coalesce-pricing"],
+        "snowflake": ["yes","Supported platform.","coalesce-index"]
+      }
+    },
+    {
+      "id": "airflow",
+      "name": "Apache Airflow",
+      "tier": "established",
+      "category": "Orchestration",
+      "roles": ["orchestrate"],
+      "summary": "Open-source workflow orchestrator, also sold managed by AWS (MWAA) and Astronomer (Astro).",
+      "prices": [
+        {"plan":"Open source","amount":0,"unit":"month","kind":"published","src":"airflow-home","note":"Infrastructure and staff time are extra."},
+        {"plan":"MWAA small environment","amount":0.49,"unit":"hour","kind":"published","src":"mwaa-pricing","note":"From a worked example, US East. Extra workers and storage cost more."},
+        {"plan":"Astro Team deployment, from","amount":0.42,"unit":"hour","kind":"published","src":"astro-pricing","note":"Workers from $0.13 per hour."},
+        {"plan":"Astro Business, Enterprise","kind":"quote","src":"astro-pricing"}
+      ],
+      "ratings": {
+        "sql": ["partial","Oracle and SQL Server provider packages; runs tasks rather than syncing tables.","airflow-oracle"],
+        "cdc": ["no","Built for orchestrating batch workflows.","airflow-docs"],
+        "spark": ["partial","Launches Spark jobs on an external cluster.","airflow-spark"],
+        "quality": ["partial","Operators for column- and table-level SQL checks.","airflow-sql"],
+        "hybrid": ["yes","Self-hosted; you run every component.","airflow-install"],
+        "visual": ["no","Workflows are defined entirely in Python.","airflow-docs"],
+        "baa": ["partial","Depends on the host: MWAA is under the AWS BAA and Astro signs one. Self-hosted has no vendor.","aws-hipaa"],
+        "phi": ["partial","Astro needs a dedicated cluster and no PHI in logs or code.","astro-hipaa"],
+        "redshift": ["yes","Operators in the Amazon provider.","airflow-amazon"],
+        "snowflake": ["yes","Snowflake provider package.","airflow-snowflake"]
+      }
+    },
+    {
+      "id": "dagster",
+      "name": "Dagster",
+      "tier": "established",
+      "category": "Orchestration",
+      "roles": ["orchestrate","quality"],
+      "summary": "Asset-based orchestrator, open source or managed by Dagster Labs.",
+      "prices": [
+        {"plan":"Open source","amount":0,"unit":"month","kind":"published","src":"dagster-repo","note":"Apache 2.0. Infrastructure and staff time are extra."},
+        {"plan":"Solo","amount":10,"unit":"month","kind":"published","src":"dagster-pricing","note":"Plus $0.040 per credit."},
+        {"plan":"Starter","amount":100,"unit":"month","kind":"published","src":"dagster-pricing","note":"Plus $0.035 per credit. Up to 3 users."},
+        {"plan":"Pro","kind":"quote","src":"dagster-pricing"}
+      ],
+      "ratings": {
+        "spark": ["partial","Orchestrates Spark through integrations.","dagster-integrations"],
+        "quality": ["partial","Asset checks and data contracts.","dagster-docs"],
+        "hybrid": ["yes","Deploys to your own infrastructure.","dagster-repo"],
+        "ai": ["partial","Publishes skills for AI coding tools.","dagster-docs"],
+        "baa": ["unknown","Claims HIPAA compliance but does not state a BAA.","dagster-security"],
+        "phi": ["partial","States that customer data stays in the customer's cloud; metadata and logs are hosted.","dagster-security"],
+        "redshift": ["partial","Listed under the AWS integration; details not reviewed.","dagster-aws"],
+        "snowflake": ["yes","Integration library.","dagster-integrations"]
+      }
+    }
+  ]
+}
