@@ -1,8 +1,10 @@
 [
+  { "date": "2026-10-01", "title": "Fabric's managed healthcare data solutions close to new customers", "text": "New customers get a downloadable, customer-managed package instead. Support for the managed version ends December 31, 2027.", "tools": ["fabric"], "src": "hds-overview" },
   { "date": "2026-11-12", "title": "dbt stops selling Canvas to new accounts", "text": "Canvas was dbt's visual editor. Existing customers can keep using it; dbt points others to its Studio IDE and dbt Wizard.", "tools": ["dbt"], "src": "dbt-canvas" },
   { "date": "2026-06-01", "title": "Fivetran and dbt Labs complete their merger", "text": "The most common ingestion and transformation pairing now comes from one vendor, which can simplify buying but reduces leverage at renewal.", "tools": ["fivetran", "dbt"], "src": "fivetran-merger" },
   { "date": "2026-03-31", "title": "PowerCenter 10.5 reaches end of support", "text": "Informatica's on-premises product left standard support, which pushes remaining customers toward its cloud platform.", "tools": ["informatica"], "src": "informatica-eos" },
   { "date": "2026", "title": "SQLMesh is a Linux Foundation project", "text": "The main open-source alternative to dbt is under neutral governance rather than a single vendor.", "tools": ["sqlmesh"], "src": "sqlmesh-repo" },
   { "date": "2025-11-18", "title": "Salesforce completes its acquisition of Informatica", "text": "Informatica's roadmap and contract terms, including its BAA, now sit with Salesforce.", "tools": ["informatica"], "src": "informatica-deal" },
-  { "date": "2024-01-31", "title": "Qlik retires Talend Open Studio", "text": "The free edition is no longer hosted or updated, so supported use of Talend requires a paid license.", "tools": ["talend-data-fabric"], "src": "talend-oss" }
+  { "date": "2024-01-31", "title": "Qlik retires Talend Open Studio", "text": "The free edition is no longer hosted or updated, so supported use of Talend requires a paid license.", "tools": ["talend-data-fabric"], "src": "talend-oss" },
+  { "date": "Ongoing", "title": "Microsoft points new data integration projects to Fabric", "text": "Azure Data Factory stays supported with no announced end date, but Microsoft directs new projects to Fabric Data Factory. Some ADF pipelines need redesign to move.", "tools": ["azure-data-factory", "fabric"], "src": "adf-upgrade" }
 ]

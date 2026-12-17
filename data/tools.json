@@ -1,45 +1,100 @@
 {
   "criteria": {
-    "sql": "SQL / RDBMS connectivity",
+    "fabric": "Fabric / OneLake",
+    "code": "SQL, Python, PySpark",
+    "sql": "Database connectors",
+    "health": "Healthcare connectors",
     "api": "API integration",
+    "aidev": "AI-assisted development",
+    "aipipe": "AI in pipelines",
     "cdc": "Real-time / CDC",
-    "spark": "Big data / Spark",
+    "redshift": "Redshift as a source",
+    "snowflake": "Snowflake as a source",
+    "hybrid": "On-prem / hybrid access",
     "quality": "Data quality",
-    "hybrid": "On-prem / hybrid",
+    "spark": "Big data / Spark",
     "visual": "Visual, low-code",
-    "ai": "AI assistance",
     "baa": "HIPAA BAA",
-    "phi": "PHI handling terms",
-    "redshift": "Redshift",
-    "snowflake": "Snowflake",
-    "health": "HL7 / FHIR / Epic / Cerner"
+    "phi": "PHI handling terms"
+  },
+  "definitions": {
+    "fabric": {"yes":"Writes to OneLake, a Fabric Lakehouse or Warehouse with a documented connector, or runs inside Fabric.","partial":"Preview, community-maintained, read-only, or reaches Fabric only indirectly.","no":"Documentation shows no Fabric support."},
+    "code": {"yes":"Pipelines are written in SQL, Python or PySpark and kept in version control.","partial":"Code is possible but secondary to a visual or configured tool.","no":"Visual or proprietary only."},
+    "sql": {"yes":"Reads Oracle and SQL Server, the main on-site relational databases.","partial":"Covers only some of them, or runs on them without moving data.","no":"No relational database sources."},
+    "health": {"yes":"Supports healthcare standards or systems such as HL7, FHIR, Epic, Cerner or OMOP.","partial":"One connector or standard, or limited detail.","no":"None."},
+    "api": {"yes":"Generic REST connector, or builds and serves APIs.","partial":"APIs only through custom code or a limited connector.","no":"None."},
+    "aidev": {"yes":"Generally available AI help to build, fix or explain pipelines.","partial":"In preview, on higher plans only, or for one narrow task.","no":"None."},
+    "aipipe": {"yes":"A built-in step calls an AI model on the data inside a pipeline.","partial":"In preview, or only through another product.","no":"None."},
+    "cdc": {"yes":"Log-based change capture from the major databases.","partial":"Some databases only, or incremental loads rather than change capture.","no":"None."},
+    "redshift": {"yes":"Reads data out of Amazon Redshift.","partial":"Deprecated, indirect, or works inside Redshift without moving data out.","no":"Cannot read from Redshift."},
+    "snowflake": {"yes":"Reads data out of Snowflake.","partial":"Indirect, or works inside Snowflake without moving data out.","no":"Cannot read from Snowflake."},
+    "hybrid": {"yes":"An agent, gateway or self-hosted option reaches systems on site.","partial":"Only on some plans, or through network setup alone.","no":"Cloud sources only."},
+    "quality": {"yes":"Built-in profiling and rules.","partial":"Tests or assertions, or quality checks from a separate product.","no":"None."},
+    "spark": {"yes":"Runs on or generates Spark.","partial":"Triggers or connects to Spark that runs elsewhere.","no":"None."},
+    "visual": {"yes":"Drag-and-drop pipeline design.","partial":"A limited visual editor.","no":"Code only."},
+    "baa": {"yes":"The vendor states that it signs a HIPAA Business Associate Agreement for this product.","partial":"A BAA exists, but its scope or plan is limited or unclear.","no":"The vendor does not offer one."},
+    "phi": {"yes":"Clear terms for handling protected health information.","partial":"Some terms, with gaps or conditions.","no":"Terms exclude PHI."}
   },
   "tools": [
+    {
+      "id": "fabric",
+      "name": "Microsoft Fabric",
+      "tier": "established",
+      "category": "Unified data platform",
+      "roles": ["ingest","transform","orchestrate","quality"],
+      "baseline": true,
+      "summary": "Microsoft's SaaS data platform: Data Factory pipelines and Dataflow Gen2, Mirroring, Spark notebooks, a SQL warehouse and OneLake storage, billed by capacity. The baseline for this comparison.",
+      "prices": [
+        {"plan":"Capacity, pay as you go","amount":0.18,"unit":"CU-hour","kind":"published","src":"azure-prices","note":"East US. The smallest capacity, F2, has 2 CUs."},
+        {"plan":"Capacity, 1-year reservation","amount":938,"unit":"CU/year","kind":"published","src":"azure-prices","note":"East US."},
+        {"plan":"OneLake storage","amount":0.026,"unit":"GB/month","kind":"published","src":"azure-prices","note":"East US, hot tier."}
+      ],
+      "ratings": {
+        "fabric": ["yes","The target platform. Lakehouse and Warehouse are native destinations.","fabric-connectors"],
+        "code": ["yes","Notebooks in PySpark, Python and Spark SQL, plus a T-SQL warehouse.","fabric-notebooks"],
+        "sql": ["yes","Oracle, SQL Server and PostgreSQL connectors in pipelines, copy jobs and Dataflow Gen2.","fabric-connectors"],
+        "health": ["yes","Healthcare data solutions ingest FHIR R4 and map it to OMOP 5.4. New customers get a customer-managed package.","hds-omop"],
+        "api": ["yes","REST connector in pipelines and copy jobs.","fabric-connectors"],
+        "aidev": ["yes","Copilot builds pipelines and dataflows from prompts and summarizes errors. Needs an F2 capacity or larger.","fabric-copilot"],
+        "aipipe": ["partial","AI Functions apply LLM transformations to pandas, PySpark and T-SQL data; parts are still in preview.","fabric-ai-functions"],
+        "cdc": ["yes","Mirroring continuously replicates SQL Server, Oracle, Azure PostgreSQL and Snowflake.","fabric-mirroring"],
+        "redshift": ["yes","Redshift source in pipelines; UNLOAD is not supported.","fabric-parity"],
+        "snowflake": ["yes","Snowflake mirroring.","fabric-mirroring"],
+        "hybrid": ["yes","The on-premises data gateway serves pipelines, copy jobs, mirroring and Dataflow Gen2. It does not work with Private Link.","fabric-gateway"],
+        "quality": ["partial","Profiling and rules come from Microsoft Purview, a separate product, and only for governed data products.","purview-dq"],
+        "spark": ["yes","Notebooks and Spark job definitions run on managed Spark.","fabric-notebooks"],
+        "visual": ["yes","Visual pipeline designer and Power Query-based Dataflow Gen2.","fabric-dataflows"],
+        "baa": ["partial","Microsoft lists a HIPAA BAA for healthcare data solutions in Fabric. Confirm that the rest of Fabric is in scope.","hds-compliance"]
+      }
+    },
     {
       "id": "talend-data-fabric",
       "name": "Talend Data Fabric",
       "tier": "incumbent",
       "category": "Enterprise suite",
       "roles": ["ingest","transform","orchestrate","quality"],
-      "baseline": true,
-      "summary": "Qlik's data integration, quality and governance suite, built around the client-managed Talend Studio. The baseline for this comparison.",
+      "current": true,
+      "summary": "Qlik's data integration, quality and governance suite, built around the client-managed Talend Studio. The tool in use today.",
       "prices": [
         {"plan":"All","kind":"quote","src":"qlik-pricing","note":"No Data Fabric price appears on Qlik's pricing page."}
       ],
       "ratings": {
+        "fabric": ["partial","Since R2026-04, MSSql components read from OneLake. Writing to Fabric was not found.","talend-onelake"],
+        "code": ["partial","Jobs are designed visually and generate Java; custom code goes in code components.","talend-studio"],
         "sql": ["yes","Component index lists Oracle and MSSql.","talend-components"],
+        "health": ["yes","HL7 is named as a supported standard and Data Mapper imports the FHIR specification. No Cerner connector was found.","talend-fhir"],
         "api": ["yes","Delivers APIs with CI/CD and containerized microservices.","qlik-fabric"],
+        "aidev": ["partial","Preview chat assistant for code, mapping and troubleshooting. Needs Premium or Enterprise; cannot directly update project files.","talend-ai"],
+        "aipipe": ["yes","Components create embeddings and load vector stores inside jobs.","talend-llm"],
         "cdc": ["yes","Component index lists Change Data Capture.","talend-components"],
-        "spark": ["yes","Component index lists Spark Batch and Spark Streaming.","talend-components"],
-        "quality": ["yes","Described as a data quality and data management solution.","talend-studio"],
-        "hybrid": ["yes","Integrates on-premises or across any cloud.","qlik-fabric"],
-        "visual": ["yes","Drag-and-drop job design with native code generation.","talend-studio"],
-        "ai": ["partial","Preview chat assistant for code, mapping and troubleshooting. Needs Premium or Enterprise; cannot directly update project files.","talend-ai"],
-        "baa": ["partial","Qlik's 2024 BAA mentions Talend offerings but excludes PHI stored in client-managed deployments. Confirm scope with Qlik.","qlik-baa"],
-        "phi": ["partial","The BAA does not cover PHI inside self-hosted software.","qlik-baa"],
         "redshift": ["yes","Component index lists Amazon Redshift.","talend-components"],
         "snowflake": ["yes","Component index lists Snowflake.","talend-components"],
-        "health": ["yes","HL7 is named as a supported standard and Data Mapper imports the FHIR specification. No Cerner connector was found.","talend-fhir"]
+        "hybrid": ["yes","Integrates on-premises or across any cloud.","qlik-fabric"],
+        "quality": ["yes","Described as a data quality and data management solution.","talend-studio"],
+        "spark": ["yes","Component index lists Spark Batch and Spark Streaming.","talend-components"],
+        "visual": ["yes","Drag-and-drop job design with native code generation.","talend-studio"],
+        "baa": ["partial","Qlik's 2024 BAA mentions Talend offerings but excludes PHI stored in client-managed deployments. Confirm scope with Qlik.","qlik-baa"],
+        "phi": ["partial","The BAA does not cover PHI inside self-hosted software.","qlik-baa"]
       }
     },
     {
@@ -54,17 +109,19 @@
         {"plan":"Standard, Premium, Enterprise","kind":"quote","src":"qlik-pricing"}
       ],
       "ratings": {
+        "fabric": ["yes","Microsoft Fabric is a replication and pipeline target.","qlik-targets"],
         "sql": ["yes","Starter covers MySQL, SQL Server and PostgreSQL.","qlik-starter"],
+        "health": ["partial","Qlik documents an Epic on FHIR connection; details not reviewed.","qlik-epic"],
         "api": ["yes","APIs are included from Premium.","qlik-pricing"],
+        "aidev": ["yes","AI Assistant, MCP Server and coding-agent support.","qlik-cloud"],
+        "aipipe": ["yes","Agentic Routes add LLM calls and retrieval steps to jobs.","qlik-agentic"],
         "cdc": ["yes","Agentless CDC from databases, SAP, mainframe and SaaS; not in Starter.","qlik-cloud"],
-        "quality": ["yes","Rules and AI agents profile data and recommend fixes.","qlik-cloud"],
+        "redshift": ["unknown","Listed as a target; use as a source was not confirmed.","qlik-targets"],
+        "snowflake": ["unknown","Native Snowflake integration as a target; use as a source was not confirmed.","qlik-cloud"],
         "hybrid": ["partial","Hybrid and private network access starts at Standard.","qlik-pricing"],
-        "ai": ["yes","AI Assistant, MCP Server and coding-agent support.","qlik-cloud"],
+        "quality": ["yes","Rules and AI agents profile data and recommend fixes.","qlik-cloud"],
         "baa": ["partial","Qlik signs a BAA for Qlik Cloud. The text does not clearly list Talend Cloud as a covered service.","qlik-baa"],
-        "phi": ["partial","Qlik Cloud needs customer-managed keys for PHI; that clause says it does not yet apply to Talend offerings.","qlik-baa"],
-        "redshift": ["yes","Listed as a replication and pipeline target.","qlik-targets"],
-        "snowflake": ["yes","Native Snowflake integration.","qlik-cloud"],
-        "health": ["partial","Qlik documents an Epic on FHIR connection; details not reviewed.","qlik-epic"]
+        "phi": ["partial","Qlik Cloud needs customer-managed keys for PHI; that clause says it does not yet apply to Talend offerings.","qlik-baa"]
       }
     },
     {
@@ -78,16 +135,17 @@
         {"plan":"Cloud Data Integration","kind":"quote","src":"informatica-pricing","note":"Consumption-based, measured in IPUs."}
       ],
       "ratings": {
+        "fabric": ["yes","Connectors for Fabric Data Warehouse, Lakehouse and OneLake. Check which are still in preview.","informatica-fabric"],
+        "health": ["yes","Pre-built HL7 2.x and FHIR parsing, mapping and validation.","informatica-health"],
         "api": ["yes","Design, deploy, manage and monitor APIs.","informatica-cdi"],
+        "aidev": ["yes","CLAIRE generates mappings from natural language.","informatica-claire"],
         "cdc": ["partial","CDC is offered through Cloud Mass Ingestion; supported databases were not confirmed.","informatica-cdi2"],
-        "quality": ["yes","Data Quality and Observability are part of the platform.","informatica-cdi"],
+        "snowflake": ["partial","Named in its multi-cloud support; reading from Snowflake was not confirmed.","informatica-cdi"],
         "hybrid": ["partial","Connects to on-premises sources; runtime options were not confirmed.","informatica-compliance"],
+        "quality": ["yes","Data Quality and Observability are part of the platform.","informatica-cdi"],
         "visual": ["yes","Marketed as no-code data integration.","informatica-cdi"],
-        "ai": ["yes","CLAIRE generates mappings from natural language.","informatica-claire"],
         "baa": ["yes","IDMC is a covered service under Salesforce's BAA, with restrictions. A signed BAA is required.","salesforce-baa"],
-        "phi": ["partial","The BAA excludes anything deployed on the customer's premises.","salesforce-baa"],
-        "snowflake": ["yes","Named in its multi-cloud support.","informatica-cdi"],
-        "health": ["yes","Pre-built HL7 2.x and FHIR parsing, mapping and validation.","informatica-health"]
+        "phi": ["partial","The BAA excludes anything deployed on the customer's premises.","salesforce-baa"]
       }
     },
     {
@@ -104,16 +162,18 @@
         {"plan":"Per-MAR rate","kind":"quote","src":"fivetran-pricing","note":"Use the vendor's public estimator. Page example: 34,479 MAR costs $22.06 on Standard."}
       ],
       "ratings": {
+        "fabric": ["yes","OneLake destination, writing Delta Lake tables.","fivetran-onelake"],
+        "code": ["partial","Connectors are managed; custom ones can be written in Python with the Connector SDK.","fivetran-sdk"],
         "sql": ["yes","Oracle and SQL Server sources.","fivetran-sqlserver"],
+        "health": ["partial","Epic Clarity source. No HL7, FHIR or Cerner support found.","fivetran-epic"],
         "api": ["yes","API sources and a REST management API.","fivetran-api"],
         "cdc": ["yes","Reads Oracle and SQL Server logs directly.","fivetran-oracle"],
-        "quality": ["partial","SQL transformations can be tested and documented.","fivetran-transform"],
+        "redshift": ["partial","The Redshift source connector is marked deprecated.","fivetran-redshift"],
+        "snowflake": ["yes","Snowflake source connector.","fivetran-snowflake"],
         "hybrid": ["partial","Hybrid covers a subset of connectors and needs Enterprise or Business Critical.","fivetran-hybrid"],
+        "quality": ["partial","SQL transformations can be tested and documented.","fivetran-transform"],
         "baa": ["yes","States that it will sign a BAA; the required plan is not stated.","fivetran-security"],
-        "phi": ["partial","Hybrid keeps data in your environment; metadata and logs go to Fivetran.","fivetran-hybrid"],
-        "redshift": ["yes","Supported destination.","fivetran-hybrid"],
-        "snowflake": ["yes","Supported source and destination.","fivetran-hybrid"],
-        "health": ["partial","Epic Clarity source. No HL7, FHIR or Cerner support found.","fivetran-epic"]
+        "phi": ["partial","Hybrid keeps data in your environment; metadata and logs go to Fivetran.","fivetran-hybrid"]
       }
     },
     {
@@ -131,16 +191,17 @@
         {"plan":"Pro, Enterprise Flex","kind":"quote","src":"airbyte-pricing"}
       ],
       "ratings": {
+        "code": ["partial","Custom connectors in Python or a low-code builder; no transformation layer.","airbyte-builder"],
         "sql": ["yes","Oracle and SQL Server sources.","airbyte-mssql"],
         "api": ["yes","Management API, plus a builder for API sources.","airbyte-api"],
+        "aidev": ["partial","Beta assistant, for building connectors only.","airbyte-ai"],
         "cdc": ["partial","SQL Server CDC yes; the Oracle source does not support LogMiner.","airbyte-oracle"],
+        "redshift": ["yes","Redshift source connector.","airbyte-redshift-source"],
+        "snowflake": ["yes","Snowflake source connector.","airbyte-snowflake-source"],
         "hybrid": ["yes","Self-hosted Core, or Flex in your VPC or on-prem.","airbyte-pricing"],
         "visual": ["partial","No-code builder, for source connectors only.","airbyte-builder"],
-        "ai": ["partial","Beta assistant, for building connectors only.","airbyte-ai"],
         "baa": ["unknown","No statement that it signs a BAA. For Enterprise Flex it relies on the HIPAA conduit exception instead, saying PHI never reaches its servers. Have compliance review that claim.","airbyte-health"],
-        "phi": ["partial","Flex runs the data plane in your environment; some key values reach the control plane.","airbyte-hipaa"],
-        "redshift": ["yes","Supported destination.","airbyte-redshift"],
-        "snowflake": ["yes","Supported destination.","airbyte-snowflake"]
+        "phi": ["partial","Flex runs the data plane in your environment; some key values reach the control plane.","airbyte-hipaa"]
       }
     },
     {
@@ -157,16 +218,18 @@
         {"plan":"Enterprise, Enterprise+","kind":"quote","src":"dbt-pricing"}
       ],
       "ratings": {
+        "fabric": ["yes","Microsoft documents a dbt adapter for Fabric Data Warehouse.","dbt-fabric"],
+        "code": ["yes","Models are SQL or Python, kept in Git.","dbt-python"],
         "api": ["partial","Administrative API on paid plans; does not ingest from APIs.","dbt-api"],
+        "aidev": ["partial","dbt Wizard (beta) builds models, tests and docs from prompts.","dbt-wizard"],
         "cdc": ["no","Runs SQL in the warehouse; not an ingestion tool.","dbt-platforms"],
-        "spark": ["partial","Spark 3.0 adapter in public preview for dbt v2.","dbt-spark"],
-        "quality": ["partial","Built-in and custom data tests.","dbt-tests"],
+        "redshift": ["partial","Transforms data inside Redshift; does not move it out.","dbt-platforms"],
+        "snowflake": ["partial","Transforms data inside Snowflake; does not move it out.","dbt-platforms"],
         "hybrid": ["partial","Core is self-hosted; the platform offers hybrid on Enterprise+.","dbt-pricing"],
+        "quality": ["partial","Built-in and custom data tests.","dbt-tests"],
+        "spark": ["partial","Spark 3.0 adapter in public preview for dbt v2.","dbt-spark"],
         "visual": ["no","Canvas, its visual editor, is no longer sold to new accounts.","dbt-canvas"],
-        "ai": ["partial","dbt Wizard (beta) builds models, tests and docs from prompts.","dbt-wizard"],
-        "baa": ["unknown","Assessed against HIPAA Security criteria in its SOC 2 report, but no statement that it signs a BAA with customers.","dbt-security"],
-        "redshift": ["yes","Generally available adapter.","dbt-platforms"],
-        "snowflake": ["yes","Generally available adapter.","dbt-platforms"]
+        "baa": ["unknown","Assessed against HIPAA Security criteria in its SOC 2 report, but no statement that it signs a BAA with customers.","dbt-security"]
       }
     },
     {
@@ -180,14 +243,16 @@
         {"plan":"Open source","amount":0,"unit":"month","kind":"published","src":"sqlmesh-repo","note":"Apache 2.0. You supply orchestration and compute."}
       ],
       "ratings": {
+        "fabric": ["partial","Community-maintained Fabric Warehouse adapter.","sqlmesh-fabric"],
+        "code": ["yes","Models are SQL or Python, kept in Git.","sqlmesh-repo"],
         "sql": ["partial","Runs on MSSQL and 15 other engines; does not ingest.","sqlmesh-engines"],
-        "spark": ["partial","Supported engine, designed for a single catalog.","sqlmesh-spark"],
-        "quality": ["partial","Audits and tests validate models.","sqlmesh-audits"],
+        "redshift": ["partial","Transforms data inside Redshift; does not move it out.","sqlmesh-engines"],
+        "snowflake": ["partial","Transforms data inside Snowflake; does not move it out.","sqlmesh-engines"],
         "hybrid": ["yes","Self-hosted Python package.","sqlmesh-repo"],
+        "quality": ["partial","Audits and tests validate models.","sqlmesh-audits"],
+        "spark": ["partial","Supported engine, designed for a single catalog.","sqlmesh-spark"],
         "visual": ["no","Browser UI is deprecated in favor of a VS Code extension.","sqlmesh-ui"],
-        "baa": ["unknown","Open-source and self-hosted, so no vendor was found to sign one. PHI coverage depends on where you run it.","sqlmesh-repo"],
-        "redshift": ["yes","Supported engine.","sqlmesh-engines"],
-        "snowflake": ["yes","Supported engine.","sqlmesh-engines"]
+        "baa": ["unknown","Open-source and self-hosted, so no vendor was found to sign one. PHI coverage depends on where you run it.","sqlmesh-repo"]
       }
     },
     {
@@ -203,15 +268,17 @@
         {"plan":"dltHub annual","kind":"quote","src":"dlt-pricing"}
       ],
       "ratings": {
+        "fabric": ["yes","Fabric Warehouse destination.","dlt-fabric"],
+        "code": ["yes","A Python library; pipelines are Python code.","dlt-intro"],
         "sql": ["yes","Reads SQL databases, including Oracle and SQL Server.","dlt-sql"],
         "api": ["yes","Declarative source for any REST API.","dlt-rest"],
+        "aidev": ["yes","AI Harness with skills, rules and an MCP server for coding agents.","dlt-ai"],
         "cdc": ["partial","PostgreSQL logical replication; no Oracle CDC found.","dlt-pg"],
-        "quality": ["partial","Offered in the commercial dltHub product.","dlt-repo"],
+        "redshift": ["yes","The SQL database source reads Redshift.","dlt-sql"],
+        "snowflake": ["yes","The SQL database source reads Snowflake.","dlt-sql"],
         "hybrid": ["yes","Deploys anywhere Python runs.","dlt-intro"],
-        "ai": ["yes","AI Harness with skills, rules and an MCP server for coding agents.","dlt-ai"],
-        "baa": ["unknown","dltHub lists HIPAA as in progress and does not mention a BAA. The self-hosted library has no vendor handling data.","dlt-security"],
-        "redshift": ["yes","Supported destination.","dlt-destinations"],
-        "snowflake": ["yes","Supported destination.","dlt-destinations"]
+        "quality": ["partial","Offered in the commercial dltHub product.","dlt-repo"],
+        "baa": ["unknown","dltHub lists HIPAA as in progress and does not mention a BAA. The self-hosted library has no vendor handling data.","dlt-security"]
       }
     },
     {
@@ -228,17 +295,19 @@
         {"plan":"Enterprise","kind":"quote","src":"estuary-pricing"}
       ],
       "ratings": {
+        "fabric": ["yes","Fabric Warehouse materialization connector.","estuary-fabric"],
+        "code": ["partial","Transformations are written in SQLite or TypeScript (Python on private deployments); captures are configured, not coded.","estuary-derivations"],
         "sql": ["yes","Oracle and SQL Server capture.","estuary-captures"],
+        "health": ["no","None in the capture connector list.","estuary-captures"],
         "api": ["partial","Captures incoming HTTP requests; no REST management API found.","estuary-http"],
         "cdc": ["yes","Real-time log-based capture, including Oracle LogMiner.","estuary-oracle"],
-        "quality": ["partial","Validates incoming records against a schema.","estuary-http"],
+        "redshift": ["yes","Amazon Redshift batch capture.","estuary-captures"],
+        "snowflake": ["yes","Snowflake CDC capture.","estuary-captures"],
         "hybrid": ["partial","Private or your-own-cloud deployment on Enterprise; on-prem not stated.","estuary-pricing"],
+        "quality": ["partial","Validates incoming records against a schema.","estuary-http"],
         "visual": ["partial","Low-code dashboard; transformations need the command line.","estuary-app"],
         "baa": ["yes","Included with Enterprise.","estuary-pricing"],
-        "phi": ["partial","BAA applies to private and BYOC deployments only.","estuary-pricing"],
-        "redshift": ["yes","Supported destination.","estuary-destinations"],
-        "snowflake": ["yes","Supported destination.","estuary-destinations"],
-        "health": ["no","None in the capture connector list.","estuary-captures"]
+        "phi": ["partial","BAA applies to private and BYOC deployments only.","estuary-pricing"]
       }
     },
     {
@@ -252,18 +321,19 @@
         {"plan":"ETL jobs","amount":0.44,"unit":"DPU-hour","kind":"published","src":"glue-pricing","note":"2 DPU minimum for Spark, 1-minute minimum. Varies by region."}
       ],
       "ratings": {
+        "code": ["yes","Jobs are PySpark or Python scripts.","glue-docs"],
         "sql": ["yes","Oracle and SQL Server through JDBC.","glue-jdbc"],
         "api": ["yes","REST API and SaaS connections, plus the Glue API.","glue-connections"],
+        "aidev": ["partial","Amazon Q builds jobs from natural language, for PySpark only.","glue-q"],
         "cdc": ["partial","Zero-ETL replicates self-managed databases to Redshift only.","glue-zeroetl"],
-        "spark": ["yes","Runs Spark and Spark Streaming jobs.","glue-pricing"],
-        "quality": ["partial","Glue Data Quality, billed separately.","glue-pricing"],
-        "hybrid": ["partial","Reaches sources outside AWS through a VPC; the service itself runs only in AWS.","glue-jdbc"],
-        "visual": ["yes","Job canvas in Glue Studio.","glue-docs"],
-        "ai": ["partial","Amazon Q builds jobs from natural language, for PySpark only.","glue-q"],
-        "baa": ["yes","HIPAA-eligible under the AWS BAA.","aws-hipaa"],
-        "phi": ["partial","Customer must configure the service to HIPAA requirements.","aws-hipaa"],
         "redshift": ["yes","Reads and writes.","glue-redshift"],
-        "snowflake": ["yes","Reads and writes; no job bookmarks.","glue-snowflake"]
+        "snowflake": ["yes","Reads and writes; no job bookmarks.","glue-snowflake"],
+        "hybrid": ["partial","Reaches sources outside AWS through a VPC; the service itself runs only in AWS.","glue-jdbc"],
+        "quality": ["partial","Glue Data Quality, billed separately.","glue-pricing"],
+        "spark": ["yes","Runs Spark and Spark Streaming jobs.","glue-pricing"],
+        "visual": ["yes","Job canvas in Glue Studio.","glue-docs"],
+        "baa": ["yes","HIPAA-eligible under the AWS BAA.","aws-hipaa"],
+        "phi": ["partial","Customer must configure the service to HIPAA requirements.","aws-hipaa"]
       }
     },
     {
@@ -272,7 +342,7 @@
       "tier": "established",
       "category": "Cloud ETL",
       "roles": ["ingest","transform","orchestrate"],
-      "summary": "Microsoft's managed data integration and orchestration service.",
+      "summary": "Microsoft's managed data integration and orchestration service. Microsoft recommends Fabric Data Factory for new projects; ADF stays supported.",
       "prices": [
         {"plan":"Orchestration (cloud)","amount":1,"unit":"1,000 activity runs","kind":"published","src":"azure-prices","note":"East US."},
         {"plan":"Data movement (cloud)","amount":0.25,"unit":"DIU-hour","kind":"published","src":"azure-prices","note":"East US."},
@@ -280,17 +350,19 @@
         {"plan":"Data flow, general purpose","amount":0.27325,"unit":"vCore-hour","kind":"published","src":"azure-prices","note":"East US. 8 vCore minimum."}
       ],
       "ratings": {
+        "fabric": ["yes","Fabric Lakehouse connector, as source and destination.","adf-fabric"],
+        "code": ["partial","Visual pipelines and data flows; code runs through notebook or script activities.","adf-intro"],
         "sql": ["yes","Oracle and SQL Server, read and write.","adf-connectors"],
         "api": ["yes","REST connector; pipelines can also be monitored by API.","adf-rest"],
         "cdc": ["partial","Native CDC for SQL Server and Snowflake; Oracle is not listed.","adf-cdc"],
-        "spark": ["yes","Data flows execute on managed Spark.","adf-intro"],
-        "quality": ["partial","Assert rules inside data flows.","adf-assert"],
+        "redshift": ["yes","Redshift source connector.","adf-connectors"],
+        "snowflake": ["yes","Read and write.","adf-connectors"],
         "hybrid": ["yes","Self-hosted runtime on-premises, Windows only.","adf-runtime"],
+        "quality": ["partial","Assert rules inside data flows.","adf-assert"],
+        "spark": ["yes","Data flows execute on managed Spark.","adf-intro"],
         "visual": ["yes","Visual data flows.","adf-intro"],
         "baa": ["yes","Data Factory's certification list includes HIPAA BAA.","adf-security"],
-        "phi": ["partial","States it stores no temporary data or logs except linked service credentials.","adf-security"],
-        "redshift": ["partial","Source only.","adf-connectors"],
-        "snowflake": ["yes","Read and write.","adf-connectors"]
+        "phi": ["partial","States it stores no temporary data or logs except linked service credentials.","adf-security"]
       }
     },
     {
@@ -305,17 +377,20 @@
         {"plan":"Managed connectors, first 100 DBU per day","amount":0,"unit":"day","kind":"published","src":"databricks-connect-pricing"}
       ],
       "ratings": {
+        "fabric": ["partial","Fabric can mirror Azure Databricks catalog tables. A direct OneLake destination was not confirmed.","fabric-mirroring"],
+        "code": ["yes","Pipelines in SQL or Python, including PySpark.","databricks-pipelines"],
         "sql": ["yes","MySQL, PostgreSQL and SQL Server ingestion.","databricks-connect"],
         "api": ["partial","Workspace REST API; API-source ingestion was not confirmed.","databricks-api"],
+        "aidev": ["yes","Genie Code is built into Lakeflow Designer.","databricks-genie"],
+        "aipipe": ["yes","ai_query and task-specific AI functions run inside Lakeflow pipelines.","databricks-ai-functions"],
         "cdc": ["yes","Database ingestion uses change data capture.","databricks-connect"],
-        "spark": ["yes","Spark declarative pipelines, batch and streaming.","databricks-pipelines"],
+        "redshift": ["yes","Reads through query federation.","databricks-redshift"],
+        "snowflake": ["yes","Reads through query federation.","databricks-connections"],
         "quality": ["partial","Expectations can warn, drop rows or fail a pipeline.","databricks-expectations"],
+        "spark": ["yes","Spark declarative pipelines, batch and streaming.","databricks-pipelines"],
         "visual": ["yes","Lakeflow Designer is visual and no-code.","databricks-designer"],
-        "ai": ["yes","Genie Code is built into Lakeflow Designer.","databricks-genie"],
         "baa": ["yes","Accepted by enabling HIPAA in the compliance security profile.","databricks-hipaa"],
-        "phi": ["partial","Needs the security profile on each PHI workspace, plus an AWS BAA.","databricks-hipaa"],
-        "redshift": ["partial","Reads through query federation.","databricks-redshift"],
-        "snowflake": ["partial","Source through query federation.","databricks-connections"]
+        "phi": ["partial","Needs the security profile on each PHI workspace, plus an AWS BAA.","databricks-hipaa"]
       }
     },
     {
@@ -331,14 +406,16 @@
         {"plan":"Oracle connector license","amount":70,"unit":"licensed core/month","kind":"published","src":"snowflake-rates","note":"36-month commitment, plus $40 support."}
       ],
       "ratings": {
+        "fabric": ["unknown","Built to load Snowflake; no Fabric destination was found.","openflow-connectors"],
+        "code": ["partial","Flows are built visually; custom processors can be written in Python.","openflow-about"],
         "sql": ["yes","SQL Server, PostgreSQL, MySQL and Oracle.","openflow-about"],
         "api": ["partial","Can be controlled through Openflow APIs; API sources not assessed.","openflow-about"],
         "cdc": ["yes","CDC connectors, including Oracle and SQL Server.","openflow-connectors"],
+        "redshift": ["no","Not in the connector list.","openflow-connectors"],
+        "snowflake": ["unknown","Built to load Snowflake; reading out of it was not confirmed.","openflow-connectors"],
         "hybrid": ["partial","Runs in Snowflake or your AWS account; on-prem not stated.","openflow-cost"],
         "visual": ["partial","Openflow canvas; not described as low-code.","openflow-about"],
-        "baa": ["partial","Snowflake signs a BAA on Business Critical and above; Openflow coverage is not stated.","snowflake-editions"],
-        "redshift": ["no","Not in the connector list.","openflow-connectors"],
-        "snowflake": ["yes","Native destination.","openflow-connectors"]
+        "baa": ["partial","Snowflake signs a BAA on Business Critical and above; Openflow coverage is not stated.","snowflake-editions"]
       }
     },
     {
@@ -352,16 +429,19 @@
         {"plan":"Teams, Scale","kind":"quote","src":"matillion-pricing","note":"Credit price is not published."}
       ],
       "ratings": {
+        "fabric": ["no","Project types cover Snowflake, Databricks, Redshift, BigQuery and Synapse; Fabric is not listed.","matillion-connectors"],
+        "code": ["partial","Visual pipelines with SQL and Python script components.","matillion-docs"],
         "sql": ["partial","Oracle and SQL Server outputs in Matillion ETL; Maia sources not confirmed.","matillion-docs"],
         "api": ["yes","Custom connectors for REST APIs, plus a REST API to automate Maia.","maia-docs"],
+        "aidev": ["yes","Maia Team is sold as an agentic data team.","matillion-pricing"],
+        "aipipe": ["yes","AI Prompt components send rows to OpenAI, Azure OpenAI or Bedrock models inside pipelines.","matillion-ai"],
         "cdc": ["partial","Streaming CDC on the Scale plan.","matillion-pricing"],
-        "quality": ["partial","Validates pipelines against configured quality rules.","maia-docs"],
+        "redshift": ["partial","Runs inside Redshift projects; extracting to another platform was not confirmed.","matillion-docs"],
+        "snowflake": ["partial","Runs inside Snowflake projects; extracting to another platform was not confirmed.","matillion-docs"],
         "hybrid": ["partial","Self-hosted agents on the Scale plan.","matillion-pricing"],
+        "quality": ["partial","Validates pipelines against configured quality rules.","maia-docs"],
         "visual": ["yes","Drag-and-drop transformation components.","maia-docs"],
-        "ai": ["yes","Maia Team is sold as an agentic data team.","matillion-pricing"],
-        "baa": ["yes","States that it will sign a BAA with customers subject to HIPAA. Plan and coverage of Maia AI features are not stated.","matillion-trust"],
-        "redshift": ["yes","Supported project type.","matillion-docs"],
-        "snowflake": ["yes","Supported project type.","matillion-docs"]
+        "baa": ["yes","States that it will sign a BAA with customers subject to HIPAA. Plan and coverage of Maia AI features are not stated.","matillion-trust"]
       }
     },
     {
@@ -380,9 +460,9 @@
         "sql": ["yes","Oracle (Advanced plan and up) and SQL Server sources.","stitch-oracle"],
         "api": ["yes","API controls sources and replication jobs, as a paid upgrade.","stitch-api"],
         "cdc": ["partial","Log-based Oracle replication for versions 8 to 18c only.","stitch-oracle"],
-        "baa": ["yes","BAA signing appears in every plan's feature list; confirm for Standard.","stitch-pricing"],
-        "redshift": ["yes","Supported destination.","stitch-destinations"],
-        "snowflake": ["yes","Supported destination.","stitch-destinations"]
+        "redshift": ["unknown","Listed as a destination; not found as a source.","stitch-destinations"],
+        "snowflake": ["unknown","Listed as a destination; not found as a source.","stitch-destinations"],
+        "baa": ["yes","BAA signing appears in every plan's feature list; confirm for Standard.","stitch-pricing"]
       }
     },
     {
@@ -401,13 +481,13 @@
       "ratings": {
         "sql": ["yes","Oracle and SQL Server sources.","hevo-catalog"],
         "api": ["yes","REST API sources and a management API.","hevo-api"],
+        "aidev": ["partial","ConnectAI builds connectors from API documentation.","hevo-catalog"],
         "cdc": ["yes","Log-based CDC.","hevo-platform"],
+        "redshift": ["yes","Redshift source.","hevo-redshift"],
+        "snowflake": ["unknown","Listed as a destination; use as a source was not confirmed.","hevo-catalog"],
         "visual": ["yes","Configured in an interface without scripts.","hevo-platform"],
-        "ai": ["partial","ConnectAI builds connectors from API documentation.","hevo-catalog"],
         "baa": ["yes","BAAs available; plan not stated.","hevo-security"],
-        "phi": ["partial","Field masking and exclusion are available.","hevo-security"],
-        "redshift": ["yes","Supported destination.","hevo-catalog"],
-        "snowflake": ["yes","Supported destination.","hevo-catalog"]
+        "phi": ["partial","Field masking and exclusion are available.","hevo-security"]
       }
     },
     {
@@ -422,10 +502,10 @@
         {"plan":"Standard, Enterprise","kind":"quote","src":"matia-pricing","note":"No price shown."}
       ],
       "ratings": {
+        "redshift": ["yes","Listed among popular sources.","matia-home"],
+        "snowflake": ["yes","Listed among popular sources.","matia-home"],
         "quality": ["partial","Built-in observability and monitors.","matia-home"],
-        "baa": ["unknown","Shows a HIPAA badge on its website, but no BAA statement was found.","matia-home"],
-        "redshift": ["yes","Named as a supported warehouse.","matia-home"],
-        "snowflake": ["yes","Named as a supported warehouse.","matia-home"]
+        "baa": ["unknown","Shows a HIPAA badge on its website, but no BAA statement was found.","matia-home"]
       }
     },
     {
@@ -441,13 +521,15 @@
         {"plan":"Enterprise, Business Critical","kind":"quote","src":"coalesce-pricing"}
       ],
       "ratings": {
+        "fabric": ["yes","Fabric is a supported data platform.","coalesce-fabric"],
+        "code": ["partial","Visual nodes that generate SQL, kept in Git.","coalesce-docs"],
         "api": ["partial","REST API manages nodes; does not ingest from APIs.","coalesce-index"],
+        "aidev": ["yes","Agents build and govern transformations.","coalesce-docs"],
+        "snowflake": ["partial","Transforms data inside Snowflake; does not move it out.","coalesce-index"],
         "quality": ["partial","Built-in data quality testing.","coalesce-index"],
         "visual": ["yes","Visual node graph for transformations.","coalesce-index"],
-        "ai": ["yes","Agents build and govern transformations.","coalesce-docs"],
         "baa": ["yes","Listed on Business Critical.","coalesce-pricing"],
-        "phi": ["partial","Business Critical only.","coalesce-pricing"],
-        "snowflake": ["yes","Supported platform.","coalesce-index"]
+        "phi": ["partial","Business Critical only.","coalesce-pricing"]
       }
     },
     {
@@ -464,16 +546,19 @@
         {"plan":"Astro Business, Enterprise","kind":"quote","src":"astro-pricing"}
       ],
       "ratings": {
+        "fabric": ["yes","The Microsoft Fabric provider runs Fabric notebooks and pipelines; Fabric also hosts Airflow jobs.","airflow-fabric"],
+        "code": ["yes","Pipelines (DAGs) are Python code.","airflow-docs"],
         "sql": ["partial","Oracle and SQL Server provider packages; runs tasks rather than syncing tables.","airflow-oracle"],
+        "aipipe": ["yes","The common.ai provider adds LLM and agent steps to pipelines.","airflow-ai"],
         "cdc": ["no","Built for orchestrating batch workflows.","airflow-docs"],
-        "spark": ["partial","Launches Spark jobs on an external cluster.","airflow-spark"],
-        "quality": ["partial","Operators for column- and table-level SQL checks.","airflow-sql"],
+        "redshift": ["yes","Operators in the Amazon provider.","airflow-amazon"],
+        "snowflake": ["yes","Snowflake provider package.","airflow-snowflake"],
         "hybrid": ["yes","Self-hosted; you run every component.","airflow-install"],
+        "quality": ["partial","Operators for column- and table-level SQL checks.","airflow-sql"],
+        "spark": ["partial","Launches Spark jobs on an external cluster.","airflow-spark"],
         "visual": ["no","Workflows are defined entirely in Python.","airflow-docs"],
         "baa": ["partial","Depends on the host: MWAA is under the AWS BAA and Astro signs one. Self-hosted has no vendor.","aws-hipaa"],
-        "phi": ["partial","Astro needs a dedicated cluster and no PHI in logs or code.","astro-hipaa"],
-        "redshift": ["yes","Operators in the Amazon provider.","airflow-amazon"],
-        "snowflake": ["yes","Snowflake provider package.","airflow-snowflake"]
+        "phi": ["partial","Astro needs a dedicated cluster and no PHI in logs or code.","astro-hipaa"]
       }
     },
     {
@@ -490,14 +575,15 @@
         {"plan":"Pro","kind":"quote","src":"dagster-pricing"}
       ],
       "ratings": {
-        "spark": ["partial","Orchestrates Spark through integrations.","dagster-integrations"],
-        "quality": ["partial","Asset checks and data contracts.","dagster-docs"],
-        "hybrid": ["yes","Deploys to your own infrastructure.","dagster-repo"],
-        "ai": ["partial","Publishes skills for AI coding tools.","dagster-docs"],
-        "baa": ["yes","Dagster Labs signs a BAA for Dagster+; its pricing page lists HIPAA on Pro only. On Serverless, the default I/O manager must be disabled before any PHI is processed.","dagster-hipaa"],
-        "phi": ["partial","States that customer data stays in the customer's cloud; metadata and logs are hosted.","dagster-security"],
+        "code": ["yes","Pipelines are Python code.","dagster-repo"],
+        "aidev": ["partial","Publishes skills for AI coding tools.","dagster-docs"],
         "redshift": ["partial","Listed under the AWS integration; details not reviewed.","dagster-aws"],
-        "snowflake": ["yes","Integration library.","dagster-integrations"]
+        "snowflake": ["yes","Integration library.","dagster-integrations"],
+        "hybrid": ["yes","Deploys to your own infrastructure.","dagster-repo"],
+        "quality": ["partial","Asset checks and data contracts.","dagster-docs"],
+        "spark": ["partial","Orchestrates Spark through integrations.","dagster-integrations"],
+        "baa": ["yes","Dagster Labs signs a BAA for Dagster+; its pricing page lists HIPAA on Pro only. On Serverless, the default I/O manager must be disabled before any PHI is processed.","dagster-hipaa"],
+        "phi": ["partial","States that customer data stays in the customer's cloud; metadata and logs are hosted.","dagster-security"]
       }
     }
   ]

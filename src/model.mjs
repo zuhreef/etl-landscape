@@ -2,19 +2,44 @@
 
 export const LABEL = { yes: 'Supported', partial: 'Partial', no: 'Absent', unknown: 'Not verified' };
 export const UNKNOWN_NOTE = '"?" means "not verified", not "no". No public evidence was found in the pages checked, so ask the vendor.';
-export const HEALTH = ['baa', 'phi', 'redshift', 'snowflake', 'health'];
+export const DISCLAIMER = "Scores reflect the team's chosen weights and public vendor documentation. They are not a recommendation or a test result.";
+
+// Criteria shown together. Every criterion belongs to exactly one group.
+export const GROUPS = [
+  { name: 'Microsoft platform', keys: ['fabric'] },
+  { name: 'Current systems', keys: ['sql', 'health', 'redshift', 'snowflake', 'hybrid'] },
+  { name: 'Building pipelines', keys: ['code', 'api', 'cdc', 'quality', 'spark', 'visual'] },
+  { name: 'AI', keys: ['aidev', 'aipipe'] },
+  { name: 'Compliance', keys: ['baa', 'phi'] },
+];
+
+// Defaults agreed with the team. 0 shows a criterion without scoring it.
+export const WEIGHTS = {
+  fabric: 5, code: 5, sql: 5, health: 5, api: 5,
+  aidev: 4, aipipe: 4, cdc: 4, redshift: 4, snowflake: 4, hybrid: 4,
+  quality: 3, spark: 2, visual: 1, baa: 0, phi: 0,
+};
+// A tool must reach at least Partial on these to be considered.
+export const MUST = ['fabric'];
+export const CUTOFF = 60;
+export const POINTS = { yes: 1, partial: 0.5, no: 0, unknown: 0 };
+export const STATUS = {
+  consider: { id: 'consider', label: 'Consider' },
+  verify: { id: 'verify', label: 'Verify first' },
+  below: { id: 'below', label: 'Below threshold' },
+};
 
 export const STACKS = [
-  { id: 'stack-open', name: 'Open source', members: ['airbyte', 'dbt', 'airflow'] },
-  { id: 'stack-managed', name: 'Managed ELT', members: ['fivetran', 'dbt'] },
-  { id: 'stack-aws', name: 'AWS-native', members: ['aws-glue', 'airflow'] },
-  { id: 'stack-code', name: 'Code-first', members: ['dlt', 'sqlmesh', 'dagster'] },
+  { id: 'stack-fabric-dbt', name: 'Fabric + dbt', members: ['fabric', 'dbt'] },
+  { id: 'stack-fabric-fivetran', name: 'Fabric + Fivetran', members: ['fabric', 'fivetran'] },
+  { id: 'stack-fabric-informatica', name: 'Fabric + Informatica', members: ['fabric', 'informatica'] },
 ];
 
 export const rating = (tool, key) => tool.ratings[key] ?? ['unknown', 'No evidence found in the pages checked.', null];
 
-// One capable tool is enough for most criteria. For these, every tool in the stack must qualify.
-export const WEAKEST = new Set(['hybrid', 'baa', 'phi', 'redshift', 'snowflake']);
+// One capable tool is enough for most criteria. For these, every tool in the stack must qualify:
+// each one may touch patient data, and each one has to work with Fabric.
+export const WEAKEST = new Set(['fabric', 'baa', 'phi']);
 const ORDER = ['no', 'unknown', 'partial', 'yes'];
 
 export function stackRating(members, key) {
@@ -22,6 +47,22 @@ export function stackRating(members, key) {
   const rank = x => ORDER.indexOf(x.r[0]);
   const pick = rated.reduce((a, b) => (WEAKEST.has(key) ? rank(b) < rank(a) : rank(b) > rank(a)) ? b : a);
   return [pick.r[0], `${pick.t.name}: ${pick.r[1]}`, pick.r[2]];
+}
+
+// rate: key => [rating, why, source]. Score out of 100; upper counts every unverified rating as Supported.
+export function score(rate, weights) {
+  const keys = Object.keys(weights).filter(k => weights[k] > 0);
+  const total = keys.reduce((s, k) => s + weights[k], 0);
+  if (!total) return { score: null, upper: null };
+  const pct = f => Math.round(keys.reduce((s, k) => s + weights[k] * f(rate(k)[0]), 0) / total * 1000) / 10;
+  return { score: pct(r => POINTS[r]), upper: pct(r => r === 'unknown' ? 1 : POINTS[r]) };
+}
+
+export function status(rate, weights, cutoff, must = MUST) {
+  const s = score(rate, weights), held = must.map(k => rate(k)[0]);
+  if (held.includes('no') || s.score === null || s.upper < cutoff) return { ...STATUS.below, ...s };
+  if (held.includes('unknown')) return { ...STATUS.verify, ...s };
+  return { ...(s.score >= cutoff ? STATUS.consider : STATUS.below), ...s };
 }
 
 export const INPUTS = [
@@ -39,6 +80,7 @@ export const PRESETS = {
 };
 // Sizing choices that change the result. Shown next to it and editable.
 export const ASSUMPTIONS = [
+  { key: 'cu', label: 'Fabric capacity size', unit: 'capacity units (CUs)', value: 8, why: 'Placeholder: an F8 capacity. Size it from a trial; Copilot needs F2 or larger.' },
   { key: 'dpu', label: 'AWS Glue size', unit: 'DPUs per job', value: 10, why: "Glue's default for Spark jobs; the minimum is 2." },
   { key: 'vcore', label: 'Data Factory data flow size', unit: 'vCores', value: 8, why: "Microsoft's minimum cluster." },
   { key: 'dbu', label: 'Databricks usage', unit: 'DBUs per job hour', value: 4, why: 'Placeholder. Depends on the cluster; replace with a measured value.' },
@@ -52,6 +94,8 @@ const quote = how => ({ kind: 'quote', how });
 
 // Vendor fees only. `a` holds the sizing assumptions above.
 export const OPTIONS = [
+  { tool: 'fabric', plan: 'Pay as you go', cost: (w, a) => exact(a.cu * 0.18 * a.alwaysOn, '$0.18 per CU-hour while the capacity runs. OneLake storage is extra.') },
+  { tool: 'fabric', plan: 'Reserved, 1 year', cost: (w, a) => exact(a.cu * 938 / 12, '$938 per CU per year. OneLake storage is extra.') },
   { tool: 'talend-data-fabric', plan: 'Data Fabric', cost: () => quote('No public price.') },
   { tool: 'qlik-talend-cloud', plan: 'Starter', cost: w => w.gb <= 50 ? exact(500, '$6,000 per year for up to 50 GB a month.') : quote('Starter stops at 50 GB a month; larger plans are quote-only.') },
   { tool: 'informatica', plan: 'Cloud Data Integration', cost: () => quote('No public price.') },

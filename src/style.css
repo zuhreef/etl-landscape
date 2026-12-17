@@ -51,7 +51,24 @@ th small, td small { display: block; font-weight: 400; color: var(--soft); }
 thead small { color: #d5dfee; }
 .matrix td { text-align: center; padding: .3rem; min-width: 4.6rem; }
 .matrix thead th { font-size: .85rem; }
-.matrix .first-health { border-left: 3px solid var(--blue); }
+.matrix .group-start { border-left: 3px solid var(--blue); }
+.matrix td.num { min-width: 5.5rem; text-align: right; padding-right: .7rem; }
+.unweighted .mark, td.unweighted .mark { opacity: .55; }
+tr.unweighted th { color: var(--soft); }
+small.flag { color: var(--navy); font-weight: 600; }
+
+.status { display: inline-block; white-space: nowrap; border-radius: 999px; padding: .1rem .6rem; font-size: .85rem; font-weight: 600; border: 1px solid; }
+.status.consider { color: var(--yes); background: var(--yes-bg); }
+.status.verify { color: var(--partial); background: var(--partial-bg); }
+.status.below { color: var(--soft); background: var(--unknown-bg); }
+details.panel > summary { cursor: pointer; }
+.hint { color: var(--soft); font-size: .9rem; margin-left: .4rem; }
+.panel fieldset { border: 0; border-top: 1px solid var(--line); margin: .8rem 0 0; padding: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem 1rem; }
+.panel legend { color: var(--navy); font-weight: 600; padding: 0 .4rem 0 0; }
+.panel fieldset select { width: 4.5rem; }
+.scorecard { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; align-items: center; background: var(--band); border-radius: 6px; padding: .8rem 1.2rem; margin: 1rem 0 .4rem; }
+.scorecard small { display: block; color: var(--soft); }
+.scorecard .big { font-size: 2.4rem; font-weight: 700; color: var(--navy); line-height: 1; font-variant-numeric: tabular-nums; }
 .linkish { all: unset; cursor: pointer; color: var(--navy); }
 .linkish:hover { text-decoration: underline; }
 .linkish:focus-visible { outline: 3px solid #6b9bd1; }
