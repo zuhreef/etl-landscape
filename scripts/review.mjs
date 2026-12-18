@@ -44,6 +44,12 @@ for (const t of tools) {
     }
     out += `| ${p.plan} | ${price(p)} | ${p.kind} | ${p.note ?? ''} | ${cite(p.src, t.id)} |\n`;
   }
+  if (!t.profile) errors.push(`${t.id}: needs a profile`);
+  for (const [part, label] of [['about', 'How it works'], ['withFabric', 'Alongside Fabric'], ['watch', 'Watch for']]) {
+    const items = t.profile?.[part] ?? [];
+    if (!items.length) errors.push(`${t.id}: profile needs ${part}`);
+    if (items.length) out += `\n**${label}.** ${items.map(([text, src]) => { if (!text || !src) errors.push(`${t.id}/${part}: each sentence needs text and a source`); return `${text} ${cite(src, `${t.id}/${part}`)}`; }).join(' ')}\n`;
+  }
   for (const k of Object.keys(t.ratings)) if (!criteria[k]) errors.push(`${t.id}: unknown criterion ${k}`);
   out += `\n| Criterion | Rating | Why | Source |\n|---|---|---|---|\n`;
   for (const k of keys) {

@@ -42,6 +42,12 @@ Microsoft's SaaS data platform: Data Factory pipelines and Dataflow Gen2, Mirror
 | Capacity, 1-year reservation | $938 / CU/year | published | East US. | [source](https://prices.azure.com/api/retail/prices) |
 | OneLake storage | $0.026 / GB/month | published | East US, hot tier. | [source](https://prices.azure.com/api/retail/prices) |
 
+**How it works.** Fabric puts Microsoft's data services into one SaaS product that runs on shared capacity. Data Factory pipelines and Dataflow Gen2 handle ingestion, Spark notebooks and a T-SQL warehouse handle transformation, and everything is stored in OneLake as Delta tables. [source](https://learn.microsoft.com/en-us/fabric/data-engineering/how-to-use-notebook) Mirroring keeps a near-real-time copy of SQL Server, Oracle, Azure PostgreSQL and Snowflake databases in OneLake without building pipelines. [source](https://learn.microsoft.com/en-us/fabric/mirroring/overview) Copilot can draft pipelines and dataflows from prompts on F2 capacity or larger, and AI Functions apply LLM steps to data in notebooks and T-SQL. [source](https://learn.microsoft.com/en-us/fabric/data-factory/copilot-fabric-data-factory-get-started)
+
+**Alongside Fabric.** This is the baseline. Every other profile is measured against it. [source](https://learn.microsoft.com/en-us/fabric/data-factory/connector-overview) On-premises sources connect through the on-premises data gateway, which serves pipelines, copy jobs, mirroring and Dataflow Gen2 but does not work with Private Link. [source](https://learn.microsoft.com/en-us/fabric/data-factory/how-to-access-on-premises-data)
+
+**Watch for.** The managed healthcare data solutions close to new customers on October 1, 2026, and support ends December 31, 2027. New customers get a customer-managed package instead. [source](https://learn.microsoft.com/en-us/industry/healthcare/healthcare-data-solutions/overview) Data quality rules come from Microsoft Purview, a separate product, and only for governed data products. [source](https://learn.microsoft.com/en-us/purview/unified-catalog-data-quality-fabric-lakehouse) Microsoft lists a HIPAA BAA for the healthcare data solutions. Confirm that the rest of Fabric is in scope. [source](https://learn.microsoft.com/en-us/industry/healthcare/healthcare-data-solutions/compliance)
+
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
 | Fabric / OneLake | ✓ | The target platform. Lakehouse and Warehouse are native destinations. | [source](https://learn.microsoft.com/en-us/fabric/data-factory/connector-overview) |
@@ -70,6 +76,12 @@ Qlik's data integration, quality and governance suite, built around the client-m
 | Plan | Price | Label | Note | Source |
 |---|---|---|---|---|
 | All | Quote required | quote | No Data Fabric price appears on Qlik's pricing page. | [source](https://www.qlik.com/us/di/pricing) |
+
+**How it works.** Talend Data Fabric is Qlik's client-managed suite. Developers design jobs visually in Talend Studio, which generates Java, and run them on the organization's own servers. [source](https://help.qlik.com/talend/en-US/studio-user-guide/8.0-R2026-11/what-is-talend-studio) Its component library covers Oracle, SQL Server, Redshift, Snowflake, change data capture and Spark batch and streaming. [source](https://help.qlik.com/talend/en-US/components/8.0/) HL7 is a named standard, and Data Mapper imports the FHIR specification. [source](https://help.qlik.com/talend/en-US/data-mapper-user-guide/8.0-R2026-07/fhir-json-support)
+
+**Alongside Fabric.** Since release R2026-04, the MSSql components can read from OneLake. Writing into Fabric was not found, so existing jobs would need rework to land data there. [source](https://help.qlik.com/talend/en-US/release-notes/8.0/r2026-04-studio-new-features) Staying on Talend during a move would mean running Talend and Fabric side by side. [source](https://www.qlik.com/us/products/talend-data-fabric)
+
+**Watch for.** Qlik's BAA excludes PHI stored in client-managed deployments, which is how Talend Studio runs. [source](https://res.cloudinary.com/talend/image/upload/v1717167332/qlik/docs/Legal/privacy/qlik-customer-business-associate-agreement_xoory1.pdf) The AI assistant is in preview, needs Premium or Enterprise, and cannot update project files directly. [source](https://help.qlik.com/talend/en-US/studio-user-guide/8.0-R2026-11/qlik-answers-talend-studio)
 
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
@@ -101,6 +113,12 @@ Qlik's SaaS data integration platform, sold in four editions by capacity. Studio
 | Starter (50 GB moved per month) | $6,000 / year | published | AWS Marketplace, 12-month contract. | [source](https://aws.amazon.com/marketplace/pp/prodview-yvole2ix5rkfq) |
 | Standard, Premium, Enterprise | Quote required | quote |  | [source](https://www.qlik.com/us/di/pricing) |
 
+**How it works.** Qlik Talend Cloud is the SaaS successor to Talend, sold in Starter, Standard, Premium and Enterprise editions by capacity. Studio capabilities and APIs need Premium or above. [source](https://www.qlik.com/us/di/pricing) It offers agentless change data capture from databases, SAP, mainframe and SaaS sources, and data quality rules with AI agents that recommend fixes. [source](https://www.qlik.com/us/products/qlik-talend-cloud) Agentic Routes add LLM calls and retrieval steps inside jobs. [source](https://help.qlik.com/en-US/evaluation-guides/Content/ai/agentic-engineering.htm)
+
+**Alongside Fabric.** Microsoft Fabric is a documented replication and pipeline target, so it could feed OneLake from current systems. [source](https://help.qlik.com/en-US/cloud-services/Subsystems/Hub/Content/Sense_Hub/DataIntegration/TargetConnections/data-project-connections.htm) It is the most direct path for a team that knows Talend and wants to keep that skill set. [source](https://www.qlik.com/us/products/qlik-talend-cloud)
+
+**Watch for.** The BAA does not clearly list Talend Cloud as a covered service, and the customer-managed key clause for PHI does not yet apply to Talend offerings. [source](https://res.cloudinary.com/talend/image/upload/v1717167332/qlik/docs/Legal/privacy/qlik-customer-business-associate-agreement_xoory1.pdf) Hybrid and private network access starts at Standard, and CDC is not in Starter. [source](https://www.qlik.com/us/di/pricing)
+
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
 | Fabric / OneLake | ✓ | Microsoft Fabric is a replication and pipeline target. | [source](https://help.qlik.com/en-US/cloud-services/Subsystems/Hub/Content/Sense_Hub/DataIntegration/TargetConnections/data-project-connections.htm) |
@@ -129,6 +147,12 @@ Enterprise cloud data management suite, owned by Salesforce since November 18, 2
 | Plan | Price | Label | Note | Source |
 |---|---|---|---|---|
 | Cloud Data Integration | Quote required | quote | Consumption-based, measured in IPUs. | [source](https://www.informatica.com/products/cloud-integration/pricing.html) |
+
+**How it works.** Informatica's Intelligent Data Management Cloud combines integration, API management, data quality and observability. Pricing is consumption-based, measured in IPUs. [source](https://www.informatica.com/products/cloud-integration.html) It includes pre-built HL7 2.x and FHIR parsing, mapping and validation. [source](https://www.informatica.com/content/dam/informatica-com/en/collateral/data-sheet/hl7-and-hippa-data-services-with-the-informatica-intelligent-data-management-cloud-idmc-for-healthcare-and-life-sciences_data-sheet_4572en.pdf) CLAIRE, its AI engine, generates mappings from natural language. [source](https://www.informatica.com/platform/claire-ai.html)
+
+**Alongside Fabric.** Connectors exist for Fabric Data Warehouse, Lakehouse and OneLake. Check which are still in preview. [source](https://www.informatica.com/blogs/unlock-your-datas-potential-with-informaticas-intelligent-data-management-cloud-and-microsoft-fabric.html) It is the strongest pairing for healthcare formats, adding HL7 and FHIR handling and data quality on top of Fabric. [source](https://www.informatica.com/content/dam/informatica-com/en/collateral/data-sheet/hl7-and-hippa-data-services-with-the-informatica-intelligent-data-management-cloud-idmc-for-healthcare-and-life-sciences_data-sheet_4572en.pdf)
+
+**Watch for.** Salesforce has owned Informatica since November 18, 2025. Watch for changes to packaging and contracts. [source](https://www.informatica.com/products/cloud-integration.html) IDMC is covered under Salesforce's BAA with restrictions. Anything deployed on the customer's premises is excluded. [source](https://www.salesforce.com/company/legal/business-associate-addendum/)
 
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
@@ -161,6 +185,12 @@ Managed ingestion billed on Monthly Active Rows. Merged with dbt Labs on June 1,
 | Base charge per connection, 1 to 1M MAR | $5 / connection/month | published |  | [source](https://www.fivetran.com/pricing) |
 | Annual contract minimum | $12,000 / year | published |  | [source](https://fivetran.com/docs/core-concepts/usage-based-pricing/billing-and-plans) |
 | Per-MAR rate | Quote required | quote | Use the vendor's public estimator. Page example: 34,479 MAR costs $22.06 on Standard. | [source](https://www.fivetran.com/pricing) |
+
+**How it works.** Fivetran runs managed connectors that copy data into a destination with little setup. Billing is based on Monthly Active Rows, with a base charge per connection. [source](https://www.fivetran.com/blog/fivetran-supports-microsoft-onelake-as-a-destination-through-integration-with-microsoft-fabric) It reads Oracle and SQL Server logs directly for change data capture. [source](https://fivetran.com/docs/connectors/databases/oracle) Custom connectors can be written in Python with the Connector SDK. [source](https://fivetran.com/docs/connector-sdk)
+
+**Alongside Fabric.** OneLake is a supported destination, written as Delta Lake tables, so Fivetran can handle ingestion while Fabric handles everything after. [source](https://www.fivetran.com/blog/fivetran-supports-microsoft-onelake-as-a-destination-through-integration-with-microsoft-fabric) It overlaps with Fabric's own connectors and mirroring. The case for it is breadth of connectors and less pipeline upkeep. [source](https://fivetran.com/docs/rest-api)
+
+**Watch for.** Fivetran merged with dbt Labs on June 1, 2026. That simplifies buying both but reduces leverage at renewal. [source](https://www.fivetran.com/press/fivetran-dbt-labs-complete-merger-to-create-the-data-infrastructure-for-trusted-ai-agents) The Redshift source connector is marked deprecated. [source](https://fivetran.com/docs/connectors/databases/redshift) Hybrid deployment covers a subset of connectors and needs Enterprise or Business Critical. [source](https://fivetran.com/docs/deployment-models/hybrid-deployment)
 
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
@@ -195,6 +225,12 @@ Ingestion platform, free to self-host or bought as a managed cloud.
 | Plus (2,000 credits) | $4,999 / month | published |  | [source](https://airbyte.com/pricing) |
 | Pro, Enterprise Flex | Quote required | quote |  | [source](https://airbyte.com/pricing) |
 
+**How it works.** Airbyte is an ingestion platform. Core is free to self-host; the managed cloud is billed in credits. [source](https://airbyte.com/pricing) Custom connectors are built in Python or a low-code builder. It does not transform data. [source](https://docs.airbyte.com/platform/connector-development/connector-builder-ui/overview)
+
+**Alongside Fabric.** No Fabric or OneLake destination was verified. Confirm this before considering it. [source](https://airbyte.com/pricing) It reads Redshift and Snowflake, which could help with moving data off them. [source](https://docs.airbyte.com/integrations/sources/redshift)
+
+**Watch for.** The Oracle source does not support LogMiner, so Oracle change data capture is limited. [source](https://docs.airbyte.com/integrations/sources/oracle) With Flex, the data plane runs in your environment, but some key values reach Airbyte's control plane. [source](https://airbyte.com/learn/hipaa-compliant-data-storage-analytics)
+
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
 | Fabric / OneLake | ? | No evidence found in the pages checked. |  |
@@ -227,6 +263,12 @@ SQL transformation with testing and documentation. Part of Fivetran since June 1
 | Starter | $100 / user/month | published | 5 seats, 15,000 models per month, then overage. | [source](https://www.getdbt.com/pricing) |
 | Enterprise, Enterprise+ | Quote required | quote |  | [source](https://www.getdbt.com/pricing) |
 
+**How it works.** dbt turns SQL or Python models kept in Git into tested, documented tables inside a warehouse. dbt Core is free; the hosted platform adds an IDE, scheduling and APIs. [source](https://docs.getdbt.com/docs/build/python-models) Built-in and custom data tests run with every build. [source](https://docs.getdbt.com/docs/build/data-tests)
+
+**Alongside Fabric.** Microsoft documents a dbt adapter for Fabric Data Warehouse. dbt would add version-controlled, tested SQL models on top of Fabric's warehouse. [source](https://learn.microsoft.com/en-us/fabric/data-warehouse/tutorial-setup-dbt) It does not ingest data, so it pairs with Fabric pipelines or mirroring. [source](https://docs.getdbt.com/docs/supported-data-platforms)
+
+**Watch for.** dbt has been part of Fivetran since June 1, 2026. [source](https://www.fivetran.com/press/fivetran-dbt-labs-complete-merger-to-create-the-data-infrastructure-for-trusted-ai-agents) Canvas, the visual editor, is no longer sold to new accounts. [source](https://docs.getdbt.com/docs/cloud/canvas) The AI assistant, dbt Wizard, is in beta. [source](https://docs.getdbt.com/docs/cloud/dbt-copilot)
+
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
 | Fabric / OneLake | ✓ | Microsoft documents a dbt adapter for Fabric Data Warehouse. | [source](https://learn.microsoft.com/en-us/fabric/data-warehouse/tutorial-setup-dbt) |
@@ -255,6 +297,12 @@ Open-source transformation framework and dbt alternative, now a Linux Foundation
 | Plan | Price | Label | Note | Source |
 |---|---|---|---|---|
 | Open source | $0 / month | published | Apache 2.0. You supply orchestration and compute. | [source](https://github.com/SQLMesh/sqlmesh) |
+
+**How it works.** SQLMesh is an open-source alternative to dbt, now a Linux Foundation project. Models are SQL or Python in Git, checked by audits and tests. [source](https://github.com/SQLMesh/sqlmesh) It runs on MSSQL and 15 other engines. [source](https://sqlmesh.readthedocs.io/en/stable/integrations/overview/)
+
+**Alongside Fabric.** The Fabric Warehouse adapter is community-maintained, not vendor-supported. [source](https://sqlmesh.readthedocs.io/en/stable/integrations/engines/fabric/)
+
+**Watch for.** There is no vendor support contract, and the browser UI is deprecated in favor of a VS Code extension. [source](https://sqlmesh.readthedocs.io/en/stable/guides/ui/)
 
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
@@ -286,6 +334,12 @@ Open-source Python ingestion library, with a paid managed runtime from dltHub.
 | dlt library | $0 / month | published | Apache 2.0. Infrastructure and staff time are extra. | [source](https://github.com/dlt-hub/dlt) |
 | dltHub pay-as-you-go | $10 / runtime hour | published |  | [source](https://dlthub.com/pricing) |
 | dltHub annual | Quote required | quote |  | [source](https://dlthub.com/pricing) |
+
+**How it works.** dlt is an open-source Python library. A pipeline is ordinary Python code that loads data from SQL databases or REST APIs into a destination. [source](https://dlthub.com/docs/intro) Its SQL database source reads Oracle, SQL Server, Redshift and Snowflake. [source](https://dlthub.com/docs/dlt-ecosystem/verified-sources/sql_database/) dltHub sells a managed runtime and publishes an AI Harness with skills, rules and an MCP server for coding agents. [source](https://dlthub.com/docs/dlt-ecosystem/llm-tooling/llm-native-workflow)
+
+**Alongside Fabric.** Fabric Warehouse is a supported destination, and dlt can run in a Fabric Python notebook or anywhere else Python runs. [source](https://dlthub.com/docs/dlt-ecosystem/destinations/fabric) It suits a Python-first team that wants ingestion in code rather than in a designer. [source](https://dlthub.com/docs/intro)
+
+**Watch for.** Change data capture covers PostgreSQL logical replication; no Oracle CDC was found. [source](https://dlthub.com/docs/dlt-ecosystem/verified-sources/pg_replication) Data quality features are in the commercial dltHub product, not the free library. [source](https://github.com/dlt-hub/dlt)
 
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
@@ -319,6 +373,12 @@ Streaming and batch pipelines priced on data volume and connectors.
 | Cloud, connector | $100 / connector/month | published | $50 after the sixth. | [source](https://estuary.dev/pricing/) |
 | Enterprise | Quote required | quote |  | [source](https://estuary.dev/pricing/) |
 
+**How it works.** Estuary moves data in real time or in batches, priced on data volume and connector count. [source](https://estuary.dev/pricing/) It captures changes from database logs, including Oracle through LogMiner. [source](https://docs.estuary.dev/reference/Connectors/capture-connectors/OracleDB/) Transformations are written in SQLite or TypeScript. [source](https://docs.estuary.dev/concepts/derivations/)
+
+**Alongside Fabric.** A Fabric Warehouse materialization connector exists, so it could stream changes into Fabric with low latency. [source](https://estuary.dev/product-updates/new-connector-microsoft-fabric/)
+
+**Watch for.** No healthcare connectors appear in the capture list. [source](https://docs.estuary.dev/reference/Connectors/capture-connectors/) The BAA comes with Enterprise and covers private and BYOC deployments only. [source](https://estuary.dev/pricing/)
+
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
 | Fabric / OneLake | ✓ | Fabric Warehouse materialization connector. | [source](https://estuary.dev/product-updates/new-connector-microsoft-fabric/) |
@@ -347,6 +407,12 @@ Serverless Spark ETL on AWS, billed for compute used.
 | Plan | Price | Label | Note | Source |
 |---|---|---|---|---|
 | ETL jobs | $0.44 / DPU-hour | published | 2 DPU minimum for Spark, 1-minute minimum. Varies by region. | [source](https://aws.amazon.com/glue/pricing/) |
+
+**How it works.** AWS Glue runs serverless PySpark or Python jobs, billed for the compute used. [source](https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html) Glue Studio offers a visual job canvas, and Glue Data Quality is billed separately. [source](https://aws.amazon.com/glue/pricing/)
+
+**Alongside Fabric.** No Fabric connector was verified. Glue matters mainly while data still lives in AWS, for example to read Redshift during a migration. [source](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-connect-redshift-home.html)
+
+**Watch for.** The service runs only in AWS. It reaches sources elsewhere through a VPC. [source](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-connect-jdbc-home.html) If the organization leaves AWS, Glue goes with it. [source](https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html)
 
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
@@ -380,6 +446,12 @@ Microsoft's managed data integration and orchestration service. Microsoft recomm
 | Data movement (self-hosted) | $0.1 / hour | published | East US. | [source](https://prices.azure.com/api/retail/prices) |
 | Data flow, general purpose | $0.27325 / vCore-hour | published | East US. 8 vCore minimum. | [source](https://prices.azure.com/api/retail/prices) |
 
+**How it works.** Azure Data Factory is Microsoft's managed integration and orchestration service. Pipelines and data flows are built visually, and data flows run on managed Spark. [source](https://learn.microsoft.com/en-us/azure/data-factory/introduction) A self-hosted integration runtime, on Windows only, reaches on-premises sources. [source](https://learn.microsoft.com/en-us/azure/data-factory/concepts-integration-runtime)
+
+**Alongside Fabric.** Microsoft recommends Fabric Data Factory for new projects. ADF remains supported, and Microsoft provides an upgrade path to Fabric. [source](https://learn.microsoft.com/en-us/azure/data-factory/how-to-upgrade-your-azure-data-factory-pipelines-to-fabric-data-factory) The Fabric Lakehouse connector works as source and destination, so existing ADF pipelines can feed Fabric during a transition. [source](https://learn.microsoft.com/en-us/azure/data-factory/connector-microsoft-fabric-lakehouse)
+
+**Watch for.** Native CDC covers SQL Server and Snowflake; Oracle is not listed. [source](https://learn.microsoft.com/en-us/azure/data-factory/concepts-change-data-capture) Building new work in ADF rather than Fabric Data Factory goes against Microsoft's guidance. [source](https://learn.microsoft.com/en-us/azure/data-factory/how-to-upgrade-your-azure-data-factory-pipelines-to-fabric-data-factory)
+
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
 | Fabric / OneLake | ✓ | Fabric Lakehouse connector, as source and destination. | [source](https://learn.microsoft.com/en-us/azure/data-factory/connector-microsoft-fabric-lakehouse) |
@@ -409,6 +481,12 @@ Ingestion, pipelines and jobs on the Databricks platform.
 |---|---|---|---|---|
 | Data engineering, from | $0.15 / DBU | published | Cloud infrastructure may be billed separately. | [source](https://www.databricks.com/product/pricing) |
 | Managed connectors, first 100 DBU per day | $0 / day | published |  | [source](https://www.databricks.com/product/pricing/lakeflow-connect) |
+
+**How it works.** Lakeflow covers ingestion, declarative pipelines and jobs on Databricks. Pipelines are SQL or Python, including PySpark, in batch or streaming. [source](https://docs.databricks.com/aws/en/ldp/) Lakeflow Designer adds a visual builder with Genie Code, and AI functions run inside pipelines. [source](https://docs.databricks.com/aws/en/designer/) Expectations can warn, drop rows or fail a pipeline when data breaks a rule. [source](https://docs.databricks.com/aws/en/ldp/expectations)
+
+**Alongside Fabric.** Fabric can mirror Azure Databricks catalog tables, so the two can share data. A direct OneLake destination was not confirmed. [source](https://learn.microsoft.com/en-us/fabric/mirroring/overview) It overlaps heavily with Fabric's Spark and pipelines. It is more likely an alternative platform than an add-on. [source](https://docs.databricks.com/aws/en/ldp/)
+
+**Watch for.** HIPAA needs the compliance security profile on each workspace that holds PHI. [source](https://docs.databricks.com/aws/en/security/privacy/hipaa) Cloud infrastructure may be billed separately from DBUs. [source](https://www.databricks.com/product/pricing)
 
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
@@ -441,6 +519,12 @@ Managed Apache NiFi from Snowflake, run in Snowflake or your own cloud.
 | Snowflake credit, Business Critical, AWS US | $4 / credit | published | On-demand. Standard is $2, Enterprise $3. | [source](https://www.snowflake.com/legal-files/CreditConsumptionTable.pdf) |
 | Oracle connector license | $70 / licensed core/month | published | 36-month commitment, plus $40 support. | [source](https://www.snowflake.com/legal-files/CreditConsumptionTable.pdf) |
 
+**How it works.** Openflow is managed Apache NiFi from Snowflake. It runs in Snowflake or in your own AWS account. [source](https://docs.snowflake.com/en/user-guide/data-integration/openflow/about) Its connectors include change data capture from Oracle and SQL Server. [source](https://docs.snowflake.com/en/user-guide/data-integration/openflow/connectors/about-openflow-connectors)
+
+**Alongside Fabric.** No Fabric destination was verified. It is built to feed Snowflake. [source](https://docs.snowflake.com/en/user-guide/data-integration/openflow/about)
+
+**Watch for.** Snowflake signs a BAA on Business Critical and above, but Openflow coverage is not stated. [source](https://docs.snowflake.com/en/user-guide/intro-editions) The Oracle connector needs a separate license with a 36-month commitment. [source](https://docs.snowflake.com/en/user-guide/data-integration/openflow/cost-byoc)
+
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
 | Fabric / OneLake | ? | Built to load Snowflake; no Fabric destination was found. | [source](https://docs.snowflake.com/en/user-guide/data-integration/openflow/connectors/about-openflow-connectors) |
@@ -469,6 +553,12 @@ Cloud ELT platform, now sold under the Maia name, billed in credits.
 | Plan | Price | Label | Note | Source |
 |---|---|---|---|---|
 | Teams, Scale | Quote required | quote | Credit price is not published. | [source](https://www.matillion.com/pricing) |
+
+**How it works.** Matillion is a visual ELT platform, now sold under the Maia name and billed in credits. Pipelines are drag-and-drop, with SQL and Python script components. [source](https://docs.maia.ai/) AI Prompt components send rows to OpenAI, Azure OpenAI or Bedrock models inside pipelines. [source](https://www.matillion.com/workloads-use-cases/ai-pipelines)
+
+**Alongside Fabric.** Fabric is not among its project types, which cover Snowflake, Databricks, Redshift, BigQuery and Synapse. That fails the Fabric must-have. [source](https://docs.matillion.com/data-productivity-cloud/designer/docs/connectors-overview/)
+
+**Watch for.** The credit price is not published. [source](https://www.matillion.com/pricing) Matillion will sign a BAA, but the plan and coverage of Maia AI features are not stated. [source](https://www.matillion.com/trust-center)
 
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
@@ -500,6 +590,12 @@ Simple managed replication, owned by Qlik through Talend.
 | Standard, from | $100 / month | published | 5M to 300M rows; price per tier not captured. | [source](https://www.stitchdata.com/pricing/) |
 | Advanced (100M rows) | $1,500 / month | published | Billed annually. | [source](https://www.stitchdata.com/pricing/) |
 | Premium (1B rows) | $3,000 / month | published | Billed annually. | [source](https://www.stitchdata.com/pricing/) |
+
+**How it works.** Stitch is a simple managed replication service, owned by Qlik through Talend, priced in row tiers. [source](https://www.stitchdata.com/pricing/) It reads Oracle (Advanced plan and up) and SQL Server. [source](https://www.stitchdata.com/docs/integrations/databases/oracle)
+
+**Alongside Fabric.** No Fabric destination was verified. [source](https://www.stitchdata.com/pricing/)
+
+**Watch for.** Log-based Oracle replication covers only versions 8 to 18c. [source](https://www.stitchdata.com/docs/integrations/databases/oracle)
 
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
@@ -533,6 +629,12 @@ Managed pipelines with event-based plans and published prices.
 | Professional, from | $849 / month | published | $750 billed annually. | [source](https://hevodata.com/pricing/) |
 | Business Critical | Quote required | quote |  | [source](https://hevodata.com/pricing/) |
 
+**How it works.** Hevo offers managed, no-code pipelines with log-based change data capture and event-based plans with published prices. [source](https://hevodata.com/platform/) ConnectAI builds connectors from API documentation. [source](https://hevodata.com/integrations/pipeline/)
+
+**Alongside Fabric.** No Fabric destination was verified. Confirm this before considering it. [source](https://hevodata.com/integrations/pipeline/)
+
+**Watch for.** BAAs are available, but the plan is not stated. [source](https://hevodata.com/security/)
+
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
 | Fabric / OneLake | ? | No evidence found in the pages checked. |  |
@@ -562,6 +664,12 @@ ETL, reverse ETL and observability in one newer platform.
 |---|---|---|---|---|
 | Starter, from | $1,250 / month | published |  | [source](https://www.matia.io/pricing) |
 | Standard, Enterprise | Quote required | quote | No price shown. | [source](https://www.matia.io/pricing) |
+
+**How it works.** Matia is a newer platform that combines ETL, reverse ETL and observability. [source](https://www.matia.io/)
+
+**Alongside Fabric.** No Fabric destination was verified. Most criteria still need vendor confirmation. [source](https://www.matia.io/)
+
+**Watch for.** Public documentation is thin, so most of the scorecard is unverified. [source](https://www.matia.io/)
 
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
@@ -593,6 +701,12 @@ Governed transformation platform with a catalog and quality monitoring.
 | Developer (1 user) | $0 / month | published |  | [source](https://coalesce.io/pricing/) |
 | Starter | $150 / user/month | published | Billed annually. Up to 4 users. | [source](https://coalesce.io/pricing/) |
 | Enterprise, Business Critical | Quote required | quote |  | [source](https://coalesce.io/pricing/) |
+
+**How it works.** Coalesce builds transformations as visual nodes that generate SQL, kept in Git, with a catalog and quality testing. [source](https://docs.coalesce.io/docs) Agents can build and govern transformations. [source](https://docs.coalesce.io/docs)
+
+**Alongside Fabric.** Fabric is a supported data platform. Coalesce would add governed, visual SQL modeling on top of Fabric's warehouse. [source](https://docs.coalesce.io/docs/setup-your-project/connection-guides/fabric) It does not ingest data, so it pairs with Fabric pipelines or mirroring. [source](https://docs.coalesce.io/llms-transform.txt)
+
+**Watch for.** The BAA and PHI terms apply only on the Business Critical plan. [source](https://coalesce.io/pricing/)
 
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
@@ -626,6 +740,12 @@ Open-source workflow orchestrator, also sold managed by AWS (MWAA) and Astronome
 | Astro Team deployment, from | $0.42 / hour | published | Workers from $0.13 per hour. | [source](https://www.astronomer.io/pricing/) |
 | Astro Business, Enterprise | Quote required | quote |  | [source](https://www.astronomer.io/pricing/) |
 
+**How it works.** Apache Airflow is an open-source orchestrator. Workflows (DAGs) are written in Python and call other systems through provider packages. [source](https://airflow.apache.org/docs/apache-airflow/stable/index.html) It is also sold managed by AWS (MWAA) and Astronomer (Astro). [source](https://airflow.apache.org/docs/apache-airflow/stable/installation/index.html) The common.ai provider adds LLM and agent steps to workflows. [source](https://airflow.apache.org/docs/apache-airflow-providers-common-ai/stable/index.html)
+
+**Alongside Fabric.** The Microsoft Fabric provider runs Fabric notebooks and pipelines, and Fabric can host Airflow jobs itself. It suits teams that want orchestration in code. [source](https://pypi.org/project/apache-airflow-providers-microsoft-fabric/)
+
+**Watch for.** Airflow orchestrates batch work; it does not move data or capture changes itself. [source](https://airflow.apache.org/docs/apache-airflow/stable/index.html) HIPAA depends on the host: MWAA is under the AWS BAA, Astro signs one, and self-hosted has no vendor. [source](https://www.astronomer.io/docs/astro/hipaa-compliance)
+
 | Criterion | Rating | Why | Source |
 |---|---|---|---|
 | Fabric / OneLake | ✓ | The Microsoft Fabric provider runs Fabric notebooks and pipelines; Fabric also hosts Airflow jobs. | [source](https://pypi.org/project/apache-airflow-providers-microsoft-fabric/) |
@@ -657,6 +777,12 @@ Asset-based orchestrator, open source or managed by Dagster Labs.
 | Solo | $10 / month | published | Plus $0.040 per credit. | [source](https://dagster.io/pricing) |
 | Starter | $100 / month | published | Plus $0.035 per credit. Up to 3 users. | [source](https://dagster.io/pricing) |
 | Pro | Quote required | quote |  | [source](https://dagster.io/pricing) |
+
+**How it works.** Dagster is an asset-based orchestrator. Pipelines are Python code that defines data assets, with asset checks and data contracts. [source](https://dagster.io/docs) It is open source, or managed as Dagster+ by Dagster Labs. [source](https://github.com/dagster-io/dagster)
+
+**Alongside Fabric.** No Fabric integration was verified. Confirm this before considering it. [source](https://dagster.io/docs/integrations/libraries)
+
+**Watch for.** HIPAA is listed on Pro only, and on Serverless the default I/O manager must be disabled before any PHI is processed. [source](https://dagster.io/docs/deployment/dagster-plus/serverless/hipaa)
 
 | Criterion | Rating | Why | Source |
 |---|---|---|---|

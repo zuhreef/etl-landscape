@@ -1,7 +1,7 @@
 import data from '../data/tools.json';
 import sourceFile from '../data/sources.json';
 import market from '../data/market.json';
-import { ASSUMPTIONS, BAA_WARNING, CUTOFF, DISCLAIMER, GROUPS, INPUTS, LABEL, MUST, OPTIONS, PRESETS, STACKS, STATUS, UNKNOWN_NOTE, WEAKEST, WEIGHTS, estimate, money, priceText, rating, stackRating, status, vendorText } from './model.mjs';
+import { ASSUMPTIONS, BAA_WARNING, CUTOFF, DISCLAIMER, GROUPS, INPUTS, LABEL, MUST, OPTIONS, POINTS, PRESETS, STACKS, STATUS, UNKNOWN_NOTE, WEAKEST, WEIGHTS, estimate, money, priceText, rating, stackRating, status, vendorText } from './model.mjs';
 import { fullReport, shortReport } from './pdf.mjs';
 
 const { tools, criteria, definitions } = data, { sources, checked } = sourceFile;
@@ -168,21 +168,47 @@ function results() {
 }
 
 /* Profiles */
+const RANK = { yes: 3, partial: 2, no: 1, unknown: 0 };
+const WORD = { yes: 'Supported', partial: 'Partial', no: 'Absent', unknown: 'Not verified' };
+const prose = items => items.map(([text, src]) => `${esc(text)} ${link(src)}`).join(' ');
+// Points earned and available in each group, with the current weights.
+function breakdown(t) {
+  return GROUPS.map(g => {
+    const ks = g.keys.filter(k => state.weights[k] > 0);
+    const max = ks.reduce((s, k) => s + state.weights[k], 0);
+    const got = ks.reduce((s, k) => s + state.weights[k] * POINTS[rating(t, k)[0]], 0);
+    return { name: g.name, got, max, open: ks.filter(k => rating(t, k)[0] === 'unknown').length };
+  });
+}
+function versus(t) {
+  if (t.baseline) return '';
+  const diff = keys.map(k => ({ k, a: rating(t, k)[0], b: rating(baseline, k)[0] })).filter(d => d.a !== d.b && d.a !== 'unknown' && d.b !== 'unknown');
+  const list = (ds, none) => ds.length ? `<ul>${ds.map(d => `<li><strong>${esc(criteria[d.k])}:</strong> ${WORD[d.a]} here, ${WORD[d.b]} in ${esc(baseline.name)}.</li>`).join('')}</ul>` : `<p>${none}</p>`;
+  return `<h3>Compared with ${esc(baseline.name)}</h3><p>Only criteria verified for both are compared.</p>
+  <div class="two"><div><h4>Stronger than ${esc(baseline.name)}</h4>${list(diff.filter(d => RANK[d.a] > RANK[d.b]), 'No verified criterion where it beats Fabric.')}</div>
+  <div><h4>Weaker than ${esc(baseline.name)}</h4>${list(diff.filter(d => RANK[d.a] < RANK[d.b]), 'No verified criterion where Fabric is stronger.')}</div></div>`;
+}
 function profiles() {
-  const t = byId[state.profile], s = toolJudge(t);
+  const t = byId[state.profile], s = toolJudge(t), p = t.profile;
   const pick = (...r) => keys.filter(k => r.includes(rating(t, k)[0]));
   const bullets = (ks, none) => ks.length ? `<ul>${ks.map(k => { const [, text, src] = rating(t, k); return `<li><strong>${esc(criteria[k])}.</strong> ${esc(text)} ${link(src)}</li>`; }).join('')}</ul>` : `<p>${none}</p>`;
   const group = tier => `<h3>${TIERS[tier]}</h3>${tools.filter(x => x.tier === tier).map(x => `<button data-profile="${x.id}" aria-current="${x === t}">${esc(x.name)}</button>`).join('')}`;
+  const news = market.filter(m => m.tools?.includes(t.id));
   view.innerHTML = `<label class="field picker-select">Tool<select id="profile-select">${opts(Object.fromEntries(tools.map(x => [x.id, x.name])), t.id)}</select></label>
   <div class="profile"><div class="picker">${Object.keys(TIERS).map(group).join('')}</div><article>
-  <h2>${esc(t.name)}</h2><p>${esc(t.category)} · ${TIERS[t.tier]} · ${t.roles.map(r => ROLES[r]).join(', ')}${flags(item(t.id), t).map(f => ` · <strong>${f}</strong>`).join('')}</p><p>${esc(t.summary)}</p>
+  <h2>${esc(t.name)}</h2><p class="meta">${esc(t.category)} · ${TIERS[t.tier]} · ${t.roles.map(r => ROLES[r]).join(', ')}${flags(item(t.id), t).map(f => ` · <strong>${f}</strong>`).join('')}</p><p class="lede">${esc(t.summary)}</p>
   <div class="scorecard"><div><span class="big">${s.score ?? '–'}</span><small>score out of 100${s.upper > s.score ? `, up to ${s.upper} if verified` : ''}</small></div><div>${badge(s)}<small>cutoff ${state.cutoff}; must reach Partial on ${esc(mustText())}</small></div></div>
   <p><small>${esc(DISCLAIMER)} Change the weights on the Landscape tab.</small></p>
+  ${p ? `<h3>How it works</h3><p>${prose(p.about)}</p><h3>${t.baseline ? 'As the baseline' : `Alongside ${esc(baseline.name)}`}</h3><p>${prose(p.withFabric)}</p><h3>Watch for</h3><ul>${p.watch.map(w => `<li>${prose([w])}</li>`).join('')}</ul>` : ''}
+  <h3>Where the score comes from</h3><div class="scroll"><table class="breakdown"><thead><tr><th scope="col">Group</th><th scope="col" class="num">Points</th><th scope="col">Share earned</th><th scope="col">Not verified</th></tr></thead><tbody>
+  ${breakdown(t).map(g => `<tr><th scope="row">${esc(g.name)}</th>${g.max ? `<td class="num">${+g.got.toFixed(1)} of ${g.max}</td><td><span class="bar" role="img" aria-label="${Math.round(g.got / g.max * 100)}%"><span style="width:${g.got / g.max * 100}%"></span></span></td><td>${g.open || '–'}</td>` : '<td class="num">–</td><td colspan="2"><small>No weight</small></td>'}</tr>`).join('')}</tbody></table></div>
+  ${versus(t)}
+  <div class="two"><div><h3>Strengths</h3>${bullets(pick('yes'), 'None verified yet.')}</div><div><h3>Limits</h3>${bullets(pick('partial', 'no'), 'None recorded.')}</div></div>
+  <h3>Ask the vendor</h3><p>${pick('unknown').length ? `Not verified, which does not mean "no": ${pick('unknown').map(k => esc(criteria[k])).join('; ')}.` : 'Every criterion has a source.'}</p>
+  ${news.length ? `<h3>Recent news</h3><ul class="events">${news.map(m => `<li><time>${nice(m.date)}</time><div><strong>${esc(m.title)}</strong><p>${esc(m.text)} ${link(m.src)}</p></div></li>`).join('')}</ul>` : ''}
   <h3>Pricing</h3><div class="scroll"><table><thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Basis</th><th scope="col">Notes</th></tr></thead><tbody>
   ${t.prices.map(p => `<tr><td>${esc(p.plan)}</td><td><strong>${priceText(p)}</strong></td><td>${p.kind === 'quote' ? 'Quote-only' : 'Vendor-published'}</td><td>${esc(p.note)} ${link(p.src)}</td></tr>`).join('')}</tbody></table></div>
   <p>Checked ${nice(checked)}.</p>
-  <div class="two"><div><h3>Strengths</h3>${bullets(pick('yes'), 'None verified yet.')}</div><div><h3>Limits</h3>${bullets(pick('partial', 'no'), 'None recorded.')}</div></div>
-  <h3>Ask the vendor</h3><p>${pick('unknown').length ? `Not verified, which does not mean "no": ${pick('unknown').map(k => esc(criteria[k])).join('; ')}.` : 'Every criterion has a source.'}</p>
   </article></div>`;
 }
 
@@ -218,7 +244,16 @@ function rescore(focusSel) {
   state.openScoring = true;
   if (state.tab === 'landscape') rows(); else { VIEWS[state.tab](); $(focusSel)?.focus(); }
 }
-const report = () => ({ tools, criteria, definitions, keys, groups: GROUPS, sources, checked: nice(checked), market: market.map(m => ({ ...m, date: nice(m.date) })), method: METHOD, TIERS, ROLES, items: compared(), plansFor, cost, byId, state, judge, toolJudge });
+// The PDF needs the logo as PNG; draw the header logo (SVG or PNG) onto a canvas.
+function logoPng() {
+  const img = document.querySelector('.logo');
+  if (!img?.naturalWidth) return null;
+  const c = document.createElement('canvas'), h = 240;
+  c.height = h; c.width = Math.round(h * img.naturalWidth / img.naturalHeight);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return { data: c.toDataURL('image/png'), ratio: c.width / h };
+}
+const report = () => ({ logo: logoPng(), tools, criteria, definitions, keys, groups: GROUPS, sources, checked: nice(checked), market: market.map(m => ({ ...m, date: nice(m.date) })), method: METHOD, TIERS, ROLES, items: compared(), plansFor, cost, byId, state, judge, toolJudge });
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button');

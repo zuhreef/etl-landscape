@@ -2,7 +2,8 @@ import { jsPDF } from 'jspdf';
 import { autoTable } from 'jspdf-autotable';
 import { ASSUMPTIONS, BAA_WARNING, DISCLAIMER, INPUTS, MUST, UNKNOWN_NOTE, WEAKEST, WEIGHTS, money, priceText, rating, vendorText } from './model.mjs';
 
-const NAVY = [31, 56, 100], BLUE = [46, 92, 138], BAND = [237, 242, 249], SOFT = [88, 98, 115], INK = [29, 36, 48], LINE = [207, 216, 230];
+// Muted shades of Keck Medicine of USC Cardinal and Gold, matching the app.
+const NAVY = [124, 35, 38], BLUE = [90, 27, 29], GOLD = [216, 180, 90], BAND = [247, 242, 236], SOFT = [94, 86, 81], INK = [34, 28, 26], LINE = [221, 212, 204];
 const FILL = { yes: [228, 242, 232], partial: [253, 241, 214], no: [249, 228, 226], unknown: [240, 242, 245] };
 const TONE = { yes: [30, 107, 58], partial: [122, 82, 0], no: [143, 35, 27], unknown: SOFT };
 const SHORT = { yes: 'Yes', partial: 'Partial', no: 'No', unknown: '?' };
@@ -11,7 +12,7 @@ const M = 54;
 // The built-in PDF fonts only cover Latin-1.
 const plain = s => String(s ?? '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-');
 
-function report(title, subtitle, checked) {
+function report(title, subtitle, checked, logo) {
   const doc = new jsPDF({ unit: 'pt', format: 'letter' });
   const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
   let y = M;
@@ -19,6 +20,9 @@ function report(title, subtitle, checked) {
   const api = {
     doc,
     cover() {
+      doc.setFillColor(...NAVY).rect(0, 0, W, 120, 'F').setFillColor(...GOLD).rect(0, 120, W, 4, 'F');
+      if (logo) { const h = 54, w = Math.min(h * logo.ratio, W - 2 * M); doc.addImage(logo.data, 'PNG', M, 60 - h / 2, w, h); }
+      else font(13, [255, 255, 255], 'bold').text('Keck Medicine of USC', M, 66);
       font(28, NAVY, 'bold').text(title, W / 2, 290, { align: 'center' });
       font(14, BLUE).text(subtitle, W / 2, 316, { align: 'center' });
       doc.setDrawColor(...LINE).line(M, 342, W - M, 342);
@@ -28,7 +32,7 @@ function report(title, subtitle, checked) {
     page(heading) {
       doc.addPage(); y = M + 10;
       font(17, NAVY, 'bold').text(plain(heading), M, y);
-      doc.setDrawColor(...NAVY).setLineWidth(1.2).line(M, y + 8, W - M, y + 8).setLineWidth(.5);
+      doc.setDrawColor(...NAVY).setLineWidth(1.2).line(M, y + 8, W - M, y + 8).setDrawColor(...GOLD).setLineWidth(3).line(M, y + 10.5, M + 60, y + 10.5).setLineWidth(.5);
       doc.outline.add(null, heading, { pageNumber: doc.getNumberOfPages() });
       y += 28;
     },
@@ -44,7 +48,7 @@ function report(title, subtitle, checked) {
         startY: y, margin: { left: M, right: M, top: M, bottom: 54 }, head: [head.map(plain)], rowPageBreak: 'avoid',
         body: body.map(r => r.map(c => typeof c === 'string' ? plain(c) : c)),
         theme: 'grid', styles: { font: 'helvetica', fontSize: 8.5, cellPadding: 4, textColor: INK, lineColor: LINE, lineWidth: .5, overflow: 'linebreak' },
-        headStyles: { fillColor: NAVY, textColor: 255, fontStyle: 'bold' }, alternateRowStyles: { fillColor: [250, 251, 253] }, ...o,
+        headStyles: { fillColor: BLUE, textColor: 255, fontStyle: 'bold' }, alternateRowStyles: { fillColor: [251, 248, 245] }, ...o,
       });
       y = doc.lastAutoTable.finalY + 18;
     },
@@ -78,7 +82,7 @@ function definitions(r, d) {
 }
 
 export function fullReport(d) {
-  const r = report('ETL & ELT Tool Landscape', 'How the field compares with Microsoft Fabric', d.checked);
+  const r = report('ETL & ELT Tool Landscape', 'How the field compares with Microsoft Fabric', d.checked, d.logo);
   r.cover();
   const ranked = d.tools.map(t => ({ t, s: d.toolJudge(t) })).sort((a, b) => (b.t.baseline ?? 0) - (a.t.baseline ?? 0) || (b.s.score ?? -1) - (a.s.score ?? -1));
   r.page('Scores and results');
@@ -106,6 +110,12 @@ export function fullReport(d) {
     r.text(t.summary);
     const s = d.toolJudge(t);
     r.text(`Score ${s.score ?? '-'} out of 100${s.upper > s.score ? `, up to ${s.upper} if verified` : ''}. Result: ${s.label}.`, 10);
+    if (t.profile) {
+      const prose = items => items.map(([x]) => x).join(' ');
+      r.head('How it works'); r.text(prose(t.profile.about));
+      r.head(t.baseline ? 'As the baseline' : 'Alongside Microsoft Fabric'); r.text(prose(t.profile.withFabric));
+      r.head('Watch for'); t.profile.watch.forEach(([x]) => r.text('- ' + x));
+    }
     r.head('Pricing'); r.table(['Plan', 'Price', 'Basis', 'Notes'], prices(t), { columnStyles: { 0: { cellWidth: 130 }, 1: { cellWidth: 120 }, 2: { cellWidth: 84 } } });
     r.head('Ratings');
     r.table(['Criterion', 'Rating', 'Why'], d.keys.map(k => { const [x, why] = rating(t, k); return [d.criteria[k], mark(x), why]; }), { columnStyles: { 0: { cellWidth: 140 }, 1: { cellWidth: 52 } }, styles: { font: 'helvetica', fontSize: 8.5, cellPadding: 3.5, textColor: INK, lineColor: LINE, lineWidth: .5 } });
@@ -119,7 +129,7 @@ export function fullReport(d) {
 
 export function shortReport(d) {
   const { items, state } = d, names = items.map(i => i.name);
-  const r = report('ETL & ELT Comparison', names.slice(1).length ? `${names[0]} and ${names.length - 1} alternative${names.length > 2 ? 's' : ''}` : names[0], d.checked);
+  const r = report('ETL & ELT Comparison', names.slice(1).length ? `${names[0]} and ${names.length - 1} alternative${names.length > 2 ? 's' : ''}` : names[0], d.checked, d.logo);
   r.cover();
   const even = first => Object.fromEntries([[0, { cellWidth: first, fontStyle: 'bold' }], ...items.map((_, i) => [i + 1, { cellWidth: (612 - 2 * M - first) / items.length }])]);
   r.page('Side by side');
